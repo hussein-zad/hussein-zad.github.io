@@ -544,22 +544,30 @@
   routes["settings:after"] = function () {
     var el = document.getElementById("cacheStatus");
     if (!el) return;
-    function show() {
-      var r = window.ZAD_CACHE_REPORT;
-      if (!r) { el.textContent = "التخزين بدون إنترنت: جارٍ التجهيز في الخلفية…"; return; }
+    function render(r) {
       var total = r.books || 0, bad = (r.failed || []).length;
       if (!total) { el.textContent = ""; return; }
       el.textContent = "الكتب المحفوظة بدون إنترنت: " + num(total - bad) + " من " + num(total);
       if (bad) el.textContent += " — فيه " + num(bad) + " ملف لم يُحفظ، افتح التطبيق والنت شغال مرة تانية.";
     }
+    function show() {
+      if (window.ZAD_CACHE_REPORT) { render(window.ZAD_CACHE_REPORT); return; }
+      if (!("caches" in window)) { el.textContent = "التخزين بدون إنترنت غير مدعوم في هذا المتصفح."; return; }
+      var settled = false;
+      var timer = setTimeout(function () {
+        if (!settled) el.textContent = "الكتب المحفوظة بدون إنترنت: لسه بيتجهّز — افتح التطبيق والنت شغال مرة تانية.";
+      }, 2500);
+      caches.match("__zad_report").then(function (r) { return r ? r.json() : null; }).then(function (rep) {
+        settled = true; clearTimeout(timer);
+        if (rep) { window.ZAD_CACHE_REPORT = rep; render(rep); }
+        else el.textContent = "الكتب المحفوظة بدون إنترنت: لسه بيتجهّز — افتح التطبيق والنت شغال مرة تانية.";
+      }).catch(function () {
+        settled = true; clearTimeout(timer);
+        el.textContent = "تعذّر فحص التخزين بدون إنترنت.";
+      });
+    }
     window.ZAD_CACHE_SHOW = show;
     show();
-    if (!window.ZAD_CACHE_REPORT) setTimeout(show, 2500);
-    try {
-      if (navigator.serviceWorker && navigator.serviceWorker.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: "zad-cache-report" });
-      }
-    } catch (e) {}
   };
 
   function syncReminders() {

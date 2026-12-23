@@ -544,18 +544,17 @@
   routes["settings:after"] = function () {
     var el = document.getElementById("cacheStatus");
     if (!el) return;
-    function render(r) {
-      var total = r.books || 0, bad = (r.failed || []).length;
-      if (!total) { el.textContent = ""; return; }
-      el.textContent = "الكتب المحفوظة بدون إنترنت: " + num(total - bad) + " من " + num(total);
-      if (bad) el.textContent += " — فيه " + num(bad) + " ملف لم يُحفظ، افتح التطبيق والنت شغال مرة تانية.";
-    }
     function show() {
-      if (window.ZAD_CACHE_REPORT) { render(window.ZAD_CACHE_REPORT); return; }
       if (!("caches" in window)) { el.textContent = "التخزين بدون إنترنت غير مدعوم في هذا المتصفح."; return; }
-      caches.match("__zad_report").then(function (r) { return r ? r.json() : null; }).then(function (rep) {
-        if (rep) { window.ZAD_CACHE_REPORT = rep; render(rep); }
-      }).catch(function () {});
+      caches.keys().then(function (keys) {
+        var k = keys.filter(function (x) { return x.indexOf("zad-v") === 0; })[0];
+        if (!k) { el.textContent = "لسه بيتجهّز — افتح التطبيق والنت شغال مرة تانية."; return; }
+        return caches.open(k).then(function (c) { return c.keys(); }).then(function (reqs) {
+          var n = reqs.filter(function (r) { return r.url.indexOf("/books/") !== -1; }).length;
+          el.textContent = "الكتب المحفوظة بدون إنترنت: " + num(n) + " من " + num((window.ZAD_BOOKS_TOTAL || 10)) +
+            " — كل كتاب بيتحفظ أول مرة تفتحه.";
+        });
+      }).catch(function () { el.textContent = "تعذّر فحص التخزين."; });
     }
     window.ZAD_CACHE_SHOW = show;
     show();

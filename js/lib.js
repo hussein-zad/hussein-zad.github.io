@@ -124,7 +124,7 @@
       '<button class="rd-btn" data-act="rdMenu" title="فهرس وبحث"><svg><use href="#i-menu"/></svg></button>' +
       '</div>' +
       '<div class="rd-drawer" id="rdDrawer" hidden></div>' +
-      '<div class="rd-stage" id="rdStage"><div class="rd-loading" id="rdLoading">جارٍ تحضير الصفحة…</div></div>' +
+      '<div class="rd-stage" id="rdStage"><div class="rd-loading" id="rdLoading">جارٍ تحضير الصفحة…<span class="rd-hint">الكتاب هيتحمّل ويتشتغل بدون إنترنت بعد كده.</span></div></div>' +
       '<div class="rd-foot"><button class="rd-btn sm" data-act="rdPrev">السابق</button>' +
       '<div class="rd-pos"><span id="rdNum">' + num(cur.page + 1) + ' / ' + num(b.pages) + '</span>' +
       '<input type="range" id="rdSlider" min="1" max="' + b.pages + '" value="' + (cur.page + 1) + '"></div>' +

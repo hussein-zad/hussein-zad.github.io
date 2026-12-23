@@ -1,5 +1,5 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v7';
+var CACHE = 'zad-v8';
 var SHELL = [
 "./",
 "index.html",
@@ -66,7 +66,9 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil((async function () {
     var ks = await caches.keys();
-    await Promise.all(ks.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+    /* يمسح نسخ زَاد القديمة بس — مش كاشات باقي التطبيقات على نفس الدومين */
+    await Promise.all(ks.filter(function (k) { return k.indexOf('zad-') === 0 && k !== CACHE; })
+      .map(function (k) { return caches.delete(k); }));
     await self.clients.claim();
     var c = await caches.open(CACHE);
     var rep = await c.match(REPORT_KEY);

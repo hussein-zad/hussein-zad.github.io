@@ -57,7 +57,30 @@
       })(0);
     });
   }
+  /* تحميل pdf.js عند الحاجة فقط (مش وقت فتح التطبيق) */
+  function ensurePdf() {
+    if (window.pdfjsLib) return Promise.resolve();
+    if (window.__zadPdfLoad) return window.__zadPdfLoad;
+    window.__zadPdfLoad = new Promise(function (resolve, reject) {
+      var a = document.createElement("script");
+      a.src = "js/pdf.min.js";
+      a.onload = function () {
+        var b = document.createElement("script");
+        b.src = "js/pdf.worker.min.js";
+        b.onload = function () { resolve(); };
+        b.onerror = reject;
+        document.head.appendChild(b);
+      };
+      a.onerror = reject;
+      document.head.appendChild(a);
+    });
+    return window.__zadPdfLoad;
+  }
+
   function getDoc(id) {
+    return ensurePdf().then(function () { return getDoc2(id); });
+  }
+  function getDoc2(id) {
     if (DOCS[id]) return Promise.resolve(DOCS[id]);
     if (LOADING[id]) return LOADING[id];
     LOADING[id] = loadBytes(id).then(function (bytes) {

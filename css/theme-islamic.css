@@ -104,3 +104,8 @@ body::before{opacity:0}
   animation:zadspin .9s linear infinite;
 }
 @keyframes zadspin{to{transform:rotate(360deg)}}
+
+/* اسم المؤلف في الهيدر */
+.brand{font-family:'ZadAmiri',serif;font-size:19px;letter-spacing:0;line-height:1.2}
+.brand-sub{font-size:11px;letter-spacing:0;color:#e9d9a6;opacity:1}
+#topbar{padding-top:calc(8px + env(safe-area-inset-top));padding-bottom:8px}

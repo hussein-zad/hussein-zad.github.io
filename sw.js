@@ -1,5 +1,5 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v6';
+var CACHE = 'zad-v7';
 var SHELL = [
 "./",
 "index.html",
@@ -21,8 +21,6 @@ var SHELL = [
 "js/core.js",
 "js/lib.js",
 "js/libdata.js",
-"js/pdf.min.js",
-"js/pdf.worker.min.js",
 "js/quran.js",
 "js/sections1.js",
 "js/sections2.js",

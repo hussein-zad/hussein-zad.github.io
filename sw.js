@@ -1,0 +1,117 @@
+/* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
+var CACHE = 'zad-v3';
+var SHELL = [
+"./",
+"index.html",
+"manifest.webmanifest",
+"css/app.css",
+"fonts/kufi-400.ttf",
+"fonts/kufi-700.ttf",
+"fonts/naskh-400.ttf",
+"fonts/naskh-700.ttf",
+"icons/icon-192.png",
+"icons/icon-512.png",
+"icons/icon-maskable-512.png",
+"icons/icon-180.png",
+"js/adhkar.js",
+"js/app.js",
+"js/content.js",
+"js/core.js",
+"js/lib.js",
+"js/libdata.js",
+"js/pdf.min.js",
+"js/pdf.worker.min.js",
+"js/quran.js",
+"js/sections1.js",
+"js/sections2.js",
+"js/tasbih.js"
+];
+var BOOKS = [
+"books/adiya-nabi.pdf",
+"books/amal-manasik.pdf",
+"books/kayfa-tunmi.pdf",
+"books/khawatir.pdf",
+"books/la-yasa.pdf",
+"books/manasik-hajj.pdf",
+"books/mushaf-baqarah.pdf",
+"books/sifat-alomrah.pdf",
+"books/talaq.pdf",
+"books/tuhfat-al-kiram.pdf"
+];
+var REPORT_KEY = '__zad_report';
+
+function put(cache, url) {
+  return cache.add(new Request(url, {cache: 'reload'})).catch(function (err) {
+    return String(url);
+  });
+}
+
+self.addEventListener('install', function (e) {
+  e.waitUntil((async function () {
+    var c = await caches.open(CACHE);
+    var failed = [];
+    var i;
+    for (i = 0; i < SHELL.length; i++) {
+      var r = await put(c, SHELL[i]);
+      if (typeof r === 'string') failed.push(r);
+    }
+    for (i = 0; i < BOOKS.length; i++) {
+      var b = await put(c, BOOKS[i]);
+      if (typeof b === 'string') failed.push(b);
+    }
+    var report = {failed: failed, books: BOOKS.length, at: Date.now()};
+    await c.put(REPORT_KEY, new Response(JSON.stringify(report), {headers: {'Content-Type': 'application/json'}}));
+    if (failed.length) console.warn('[zad] لم تُحفظ أوفلاين:', failed);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    var ks = await caches.keys();
+    await Promise.all(ks.map(function (k) { return k === CACHE ? null : caches.delete(k); }));
+    await self.clients.claim();
+    var c = await caches.open(CACHE);
+    var rep = await c.match(REPORT_KEY);
+    var report = rep ? await rep.json() : {failed: [], books: BOOKS.length};
+    var cls = await self.clients.matchAll({includeUncontrolled: true});
+    cls.forEach(function (cl) { cl.postMessage({type: 'zad-cache-report', report: report}); });
+  })());
+});
+
+self.addEventListener('message', function (e) {
+  if (!e.data || e.data.type !== 'zad-cache-report') return;
+  e.waitUntil((async function () {
+    var c = await caches.open(CACHE);
+    var rep = await c.match(REPORT_KEY);
+    var report = rep ? await rep.json() : {failed: [], books: BOOKS.length};
+    if (e.source) e.source.postMessage({type: 'zad-cache-report', report: report});
+  })());
+});
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+  if (url.pathname.indexOf('/.netlify/') === 0) {
+    e.respondWith(new Response('', {headers: {'Content-Type': 'application/javascript'}}));
+    return;
+  }
+  e.respondWith((async function () {
+    var c = await caches.open(CACHE);
+    var hit = await c.match(req, {ignoreSearch: true});
+    if (hit) return hit;
+    try {
+      var res = await fetch(req);
+      if (res && res.ok) c.put(req, res.clone());
+      return res;
+    } catch (err) {
+      if (req.mode === 'navigate') {
+        var idx = await c.match('index.html');
+        if (idx) return idx;
+      }
+      return new Response('', {status: 504, statusText: 'offline'});
+    }
+  })());
+});

@@ -1,5 +1,5 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v3';
+var CACHE = 'zad-v4';
 var SHELL = [
 "./",
 "index.html",
@@ -98,15 +98,20 @@ self.addEventListener('fetch', function (e) {
     e.respondWith(new Response('', {headers: {'Content-Type': 'application/javascript'}}));
     return;
   }
+  var isBook = url.pathname.indexOf('/books/') !== -1;
   e.respondWith((async function () {
     var c = await caches.open(CACHE);
-    var hit = await c.match(req, {ignoreSearch: true});
-    if (hit) return hit;
+    if (isBook) {
+      var hit = await c.match(req, {ignoreSearch: true});
+      if (hit) return hit;
+    }
     try {
       var res = await fetch(req);
       if (res && res.ok) c.put(req, res.clone());
       return res;
     } catch (err) {
+      var cached = await c.match(req, {ignoreSearch: true});
+      if (cached) return cached;
       if (req.mode === 'navigate') {
         var idx = await c.match('index.html');
         if (idx) return idx;

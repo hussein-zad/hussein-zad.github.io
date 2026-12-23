@@ -1,12 +1,11 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v5';
+var CACHE = 'zad-v6';
 var SHELL = [
 "./",
 "index.html",
 "manifest.webmanifest",
 "css/app.css",
 "css/theme-islamic.css",
-"fonts/amiri-400.ttf",
 "fonts/amiri-700.ttf",
 "fonts/kufi-400.ttf",
 "fonts/kufi-700.ttf",
@@ -50,6 +49,8 @@ function put(cache, url) {
 }
 
 self.addEventListener('install', function (e) {
+  /* تثبيت سريع: مفيش أي انتظار لتحميل الكتب. الواجهة بس، ولو فشل حاجة بنسجّلها. */
+  self.skipWaiting();
   e.waitUntil((async function () {
     var c = await caches.open(CACHE);
     var failed = [];
@@ -58,14 +59,9 @@ self.addEventListener('install', function (e) {
       var r = await put(c, SHELL[i]);
       if (typeof r === 'string') failed.push(r);
     }
-    for (i = 0; i < BOOKS.length; i++) {
-      var b = await put(c, BOOKS[i]);
-      if (typeof b === 'string') failed.push(b);
-    }
-    var report = {failed: failed, books: BOOKS.length, at: Date.now()};
-    await c.put(REPORT_KEY, new Response(JSON.stringify(report), {headers: {'Content-Type': 'application/json'}}));
+    var report = {failed: failed, books: 0, shell: SHELL.length, mode: 'shell-only', at: Date.now()};
+    try { await c.put(REPORT_KEY, new Response(JSON.stringify(report), {headers: {'Content-Type': 'application/json'}})); } catch (err) {}
     if (failed.length) console.warn('[zad] لم تُحفظ أوفلاين:', failed);
-    await self.skipWaiting();
   })());
 });
 
@@ -110,7 +106,13 @@ self.addEventListener('fetch', function (e) {
     }
     try {
       var res = await fetch(req);
-      if (res && res.ok) c.put(req, res.clone());
+      if (res && res.ok) {
+        c.put(req, res.clone()).then(function () {
+          if (isBook && self.clients) self.clients.matchAll({includeUncontrolled: true}).then(function (cls) {
+            cls.forEach(function (cl) { cl.postMessage({type: 'zad-book-cached', url: url.pathname}); });
+          });
+        }).catch(function () {});
+      }
       return res;
     } catch (err) {
       var cached = await c.match(req, {ignoreSearch: true});

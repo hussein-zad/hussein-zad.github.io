@@ -1,0 +1,97 @@
+/* ===== زَاد — الهوية الإسلامية ===== */
+@font-face{font-family:'ZadAmiri';src:url('../fonts/amiri-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'ZadAmiri';src:url('../fonts/amiri-700.ttf') format('truetype');font-weight:700;font-display:swap}
+
+:root{
+  --paper:#f6efe0; --paper-2:#fbf6ea; --ink-deep:#12261d;
+  --green-deep:#0b3a28; --green-mid:#0f5c3f; --gold-2:#b8912a; --gold-pale:#f0e2b8;
+}
+
+/* ورق قديم + زخرفة هندسية */
+body{
+  background-color:var(--paper);
+  background-image:
+    url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2296%22%20height%3D%2296%22%20viewBox%3D%220%200%2096%2096%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a227%22%20stroke-width%3D%221%22%20opacity%3D%220.55%22%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2256%22%20height%3D%2256%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2220%22%20width%3D%2256%22%20height%3D%2256%22%20transform%3D%22rotate%2845%2048%2048%29%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2248%22%20r%3D%226%22/%3E%3Cpath%20d%3D%22M48%200%20L54%2012%20L48%2024%20L42%2012%20Z%22/%3E%3Cpath%20d%3D%22M48%2072%20L54%2084%20L48%2096%20L42%2084%20Z%22/%3E%3Cpath%20d%3D%22M0%2048%20L12%2042%20L24%2048%20L12%2054%20Z%22/%3E%3Cpath%20d%3D%22M72%2048%20L84%2042%20L96%2048%20L84%2054%20Z%22/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(circle at 15% 8%, rgba(201,162,39,.10), transparent 42%),
+    radial-gradient(circle at 88% 2%, rgba(11,58,40,.08), transparent 40%),
+    linear-gradient(180deg,#f8f2e4,#f3ecdc 55%,#f7f1e3);
+  background-size:96px 96px, auto, auto, auto;
+  background-attachment:scroll;
+  color:var(--ink-deep);
+}
+body::before{opacity:0}
+
+/* العناوين بخط أميري */
+.brand,.brand-sub,.section-title h2,.bk-t,.hero h1,h1,h2,h3,.rd-title,.card > h2,.card > h3{
+  font-family:'ZadAmiri','ZadKufi',serif;
+}
+.brand{font-size:23px;letter-spacing:0}
+.brand-sub{font-family:'ZadKufi',sans-serif;color:var(--gold-pale);opacity:.9}
+.section-title h2{font-size:19px;position:relative;padding-bottom:6px}
+.section-title h2::after{
+  content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;width:52px;
+  background:linear-gradient(90deg,var(--gold),transparent);border-radius:3px;
+}
+
+/* الشريط العلوي */
+#topbar{
+  background:linear-gradient(135deg,#072a1d,#0b3a28 45%,#0f5c3f);
+  border-bottom:2px solid rgba(201,162,39,.55);
+  box-shadow:0 6px 18px rgba(7,42,29,.35);
+}
+.tb-btn{background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.35)}
+.tb-day{border-color:rgba(232,199,102,.55);background:rgba(201,162,39,.14)}
+
+/* البطاقات: ورق كريمي بإطار ذهبي رقيق */
+.card{
+  background:linear-gradient(180deg,var(--paper-2),#fffdf7);
+  border:1px solid rgba(184,145,42,.35);
+  box-shadow:0 8px 20px rgba(11,58,40,.07), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.card.gold{border-color:rgba(184,145,42,.55);background:linear-gradient(180deg,#fffdf4,#fbf4e2)}
+.card.emerald{border:1px solid rgba(201,162,39,.45)}
+
+/* إطار مزخرف للآيات */
+.ayah-box{position:relative;padding:22px 20px;border:2px solid rgba(184,145,42,.65);border-radius:16px;
+  background:linear-gradient(180deg,#fffdf6,#faf3e2);box-shadow:inset 0 0 0 5px rgba(255,255,255,.7),0 6px 18px rgba(11,58,40,.08)}
+.ayah-box::before,.ayah-box::after{
+  content:"";position:absolute;width:26px;height:26px;pointer-events:none;
+  background:no-repeat center/contain url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23b8912a' stroke-width='2'%3E%3Cpath d='M2 14 L2 2 L14 2'/%3E%3Cpath d='M8 8 L14 14'/%3E%3C/g%3E%3Ccircle cx='3' cy='3' r='2' fill='%23b8912a'/%3E%3C/svg%3E");
+}
+.ayah-box::before{top:6px;inset-inline-end:6px;transform:scaleX(-1)}
+.ayah-box::after{bottom:6px;inset-inline-start:6px;transform:scaleY(-1)}
+.ayah-box .ayah,.ayah-box p,.ayah-box .t-main{
+  font-family:'ZadAmiri',serif;font-size:20px;line-height:2.1;color:#123324;
+}
+
+/* الذكر والحديث */
+.dhikr,.hadith{position:relative;border:1px solid rgba(184,145,42,.5);border-radius:14px;
+  background:linear-gradient(180deg,#fffdf7,#faf4e5);padding:16px 18px}
+.dhikr::after,.hadith::after{
+  content:"";display:block;height:10px;margin-top:12px;
+  background:no-repeat center/120px 10px url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10'%3E%3Cg fill='none' stroke='%23b8912a' stroke-width='1.2'%3E%3Cpath d='M0 5 H44'/%3E%3Cpath d='M76 5 H120'/%3E%3C/g%3E%3Cpath d='M60 1 L64 5 L60 9 L56 5 Z' fill='%23b8912a'/%3E%3Ccircle cx='50' cy='5' r='1.6' fill='%23b8912a'/%3E%3Ccircle cx='70' cy='5' r='1.6' fill='%23b8912a'/%3E%3C/svg%3E");
+  opacity:.9;
+}
+.dhikr .t-main,.hadith .t-main{font-family:'ZadAmiri',serif;font-size:19px;line-height:2}
+.hadith-ref{color:var(--green-mid);font-weight:700}
+
+/* أرقام مزخرفة */
+.bk-pages,.rd-pos,.countdown,.pill{
+  font-variant-numeric:tabular-nums;
+}
+.rd-pos{
+  background:radial-gradient(circle at 50% 0%,#fff8e2,#efe0b4);
+  border:1px solid rgba(184,145,42,.6);border-radius:999px;padding:4px 14px;color:#5f4708;font-weight:700;
+}
+
+/* الأزرار */
+.btn{background:linear-gradient(180deg,var(--green-mid),#0b3a28);border:1px solid rgba(201,162,39,.35)}
+.btn.gold{background:linear-gradient(180deg,#d8b23c,#b8912a);color:#2a1f04;border-color:rgba(120,90,10,.35)}
+.btn.ghost{background:rgba(255,255,255,.7);border:1px solid rgba(184,145,42,.5);color:var(--green-deep)}
+
+/* رف الكتب: إطار ذهبي حوالين الغلاف بدون تغيير ألوانه */
+.bk-cover{box-shadow:0 6px 16px rgba(11,58,40,.18)}
+.bk{border:1px solid rgba(184,145,42,.35)}
+
+/* التبويب السفلي */
+.tabbar,.nav-bar,footer.nav{border-top:1px solid rgba(184,145,42,.4)}

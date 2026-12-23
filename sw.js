@@ -1,10 +1,13 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v4';
+var CACHE = 'zad-v5';
 var SHELL = [
 "./",
 "index.html",
 "manifest.webmanifest",
 "css/app.css",
+"css/theme-islamic.css",
+"fonts/amiri-400.ttf",
+"fonts/amiri-700.ttf",
 "fonts/kufi-400.ttf",
 "fonts/kufi-700.ttf",
 "fonts/naskh-400.ttf",

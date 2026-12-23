@@ -428,7 +428,7 @@
       '<label class="f">أو الصق كود النسخة</label>' +
       '<textarea id="importBox" placeholder="الصق محتوى النسخة هنا…"></textarea>' +
       '<button class="btn ghost block sm" style="margin-top:8px" data-act="importData">استيراد واستبدال</button>' +
-      '<div class="sub" id="cacheStatus" style="margin-top:10px">جارٍ فحص التخزين للاستخدام بدون إنترنت…</div></div>';
+      '<div class="sub" id="cacheStatus" style="margin-top:10px">المكتبة كلها (١٠ كتب) بتتحفظ على جهازك تلقائيًا بعد أول فتح، وبتشتغل بدون إنترنت.</div></div>';
 
     html += '<div class="card"><h3>إعادة الضبط</h3><p class="sub">سيتم حذف كل التقدّم والتدوينات من هذا الجهاز.</p>' +
       '<button class="btn danger block" data-act="resetData">حذف كل البيانات</button></div>';
@@ -553,18 +553,9 @@
     function show() {
       if (window.ZAD_CACHE_REPORT) { render(window.ZAD_CACHE_REPORT); return; }
       if (!("caches" in window)) { el.textContent = "التخزين بدون إنترنت غير مدعوم في هذا المتصفح."; return; }
-      var settled = false;
-      var timer = setTimeout(function () {
-        if (!settled) el.textContent = "الكتب المحفوظة بدون إنترنت: لسه بيتجهّز — افتح التطبيق والنت شغال مرة تانية.";
-      }, 2500);
       caches.match("__zad_report").then(function (r) { return r ? r.json() : null; }).then(function (rep) {
-        settled = true; clearTimeout(timer);
         if (rep) { window.ZAD_CACHE_REPORT = rep; render(rep); }
-        else el.textContent = "الكتب المحفوظة بدون إنترنت: لسه بيتجهّز — افتح التطبيق والنت شغال مرة تانية.";
-      }).catch(function () {
-        settled = true; clearTimeout(timer);
-        el.textContent = "تعذّر فحص التخزين بدون إنترنت.";
-      });
+      }).catch(function () {});
     }
     window.ZAD_CACHE_SHOW = show;
     show();

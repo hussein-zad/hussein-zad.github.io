@@ -15,3 +15,11 @@ window.ZAD_LIB.books.unshift(
 {"id": "lib-09", "title": "دليل منزلة اليقظة", "author": "أمجد سمير", "category": "islamic", "pages": 20, "toc": [{"t": "دليل منزلة اليقظة", "p": 0}], "sizeKB": 453},
 {"id": "lib-10", "title": "برنامج دورة مودة للمقبلين على الزواج", "author": "", "category": "islamic", "pages": 30, "toc": [{"t": "برنامج دورة مودة للمقبلين على الزواج", "p": 0}], "sizeKB": 5905}
 );
+
+/* — كتب مختارة (أُضيفت) — */
+window.ZAD_LIB.books.unshift(
+{"id": "lib-13", "title": "كيف عاملهم النبي صلى الله عليه وسلم", "author": "", "category": "islamic", "pages": 802, "toc": [{"t": "كيف عاملهم النبي صلى الله عليه وسلم", "p": 0}], "sizeKB": 8230},
+{"id": "lib-14", "title": "رسائل في الأمومة والأنوثة والحياة", "author": "تسنيم راجح", "category": "islamic", "pages": 229, "toc": [{"t": "رسائل في الأمومة والأنوثة والحياة", "p": 0}], "sizeKB": 3931},
+{"id": "lib-15", "title": "كُتيب اكتشاف", "author": "", "category": "islamic", "pages": 114, "toc": [{"t": "كُتيب اكتشاف", "p": 0}], "sizeKB": 9765},
+{"id": "lib-16", "title": "كُتيب أركان المنهج النبوي", "author": "", "category": "islamic", "pages": 92, "toc": [{"t": "كُتيب أركان المنهج النبوي", "p": 0}], "sizeKB": 8980}
+);

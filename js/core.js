@@ -159,6 +159,7 @@
   };
   var TABS = { home: "home", journey: "journey", quran: "quran", adhkar: "adhkar", more: "more" };
 
+  var lastRouteKey = null;
   function route() {
     var h = (location.hash || "#/home").replace(/^#\/?/, "");
     var parts = h.split("/");
@@ -166,9 +167,12 @@
     var arg = parts[1] || "";
     if (!routes[name]) { name = "home"; arg = ""; }
     var view = document.getElementById("view");
+    var sameView = (lastRouteKey === h);
+    var keepView = view.scrollTop, keepWin = window.pageYOffset || 0;
     view.innerHTML = routes[name](arg);
-    view.scrollTop = 0;
-    window.scrollTo(0, 0);
+    if (sameView) { view.scrollTop = keepView; window.scrollTo(0, keepWin); }
+    else { view.scrollTop = 0; window.scrollTo(0, 0); }
+    lastRouteKey = h;
     var t = document.getElementById("topbar");
     var back = document.getElementById("backBtn");
     back.hidden = !(TABS[name] === undefined || (name === "day" || name === "trait"));

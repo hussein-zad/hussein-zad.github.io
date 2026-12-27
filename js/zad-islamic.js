@@ -80,7 +80,46 @@
     var go = box.querySelector(".ps-go");
     if (go) go.onclick = function () { location.hash = "#/adhan"; };
     box.querySelector(".prayer-strip").onclick = function () { location.hash = "#/adhan"; };
+    addAppsCard();
   };
+
+  /* كارت «تطبيقات تانية» في آخر الصفحة الرئيسية */
+  var OTHER_APPS = [
+    ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"],
+    ["أذكاري حياتي نجاتي", "https://hussein-zad.github.io/adhkar/"],
+    ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],
+    ["نَفَحات — دعاء عند فتح التليفون", "https://hussein-zad.github.io/dl/nafahat.apk"]
+  ];
+  function addAppsCard() {
+    try {
+      var view = document.querySelector(".view") || document.querySelector("main");
+      if (!view || view.querySelector(".apps-x")) return;
+      var w = document.createElement("div");
+      w.className = "apps-x";
+      var t = document.createElement("div");
+      t.className = "apps-x-t";
+      t.textContent = "تطبيقات تانية";
+      w.appendChild(t);
+      OTHER_APPS.forEach(function (x) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "apps-x-b";
+        var n = document.createElement("span");
+        n.className = "apps-x-n";
+        n.textContent = x[0];
+        var a = document.createElement("span");
+        a.className = "apps-x-a";
+        a.textContent = "\u2197";
+        b.appendChild(n); b.appendChild(a);
+        b.onclick = function () {
+          if (window.ZadNative && window.ZadNative.openUrl) { window.ZadNative.openUrl(x[1]); return; }
+          window.open(x[1], "_blank");
+        };
+        w.appendChild(b);
+      });
+      view.appendChild(w);
+    } catch (e) {}
+  }
 
   Z.routes.hisn = function (arg) { return MOUNT; };
   Z.routes["hisn:after"] = function (arg) {

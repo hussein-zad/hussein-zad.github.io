@@ -255,3 +255,12 @@
   cursor: pointer; min-width: 40px;
 }
 .a2play.on { background: var(--isl-gold); color: #fff; border-color: var(--isl-gold); }
+
+/* كارت «تطبيقات تانية» */
+.apps-x{margin:18px 0 6px;background:#fff;border:1px solid #e6dfcf;border-radius:16px;padding:14px}
+.apps-x-t{font-size:15px;font-weight:700;color:#0F3D2E;margin-bottom:8px}
+.apps-x-b{display:flex;align-items:center;width:100%;background:#FAF8F2;border:1px solid #eee6d6;
+  border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;color:#0F3D2E;cursor:pointer}
+.apps-x-b:last-child{margin-bottom:0}
+.apps-x-n{flex:1;text-align:right;font-size:14px}
+.apps-x-a{color:#C9A227;font-size:16px}

@@ -34,6 +34,15 @@
   .note { font-size:13px; color:#6f6d63; text-align:center; margin-top:10px; }
   footer { text-align:center; font-size:12.5px; color:#8a887c; padding:6px 20px 30px; }
   .hidden { display:none; }
+  .bk-ov { position:fixed; inset:0; background:#FAF8F2; z-index:9999; overflow:auto; }
+  .bk-bar { position:sticky; top:0; display:flex; align-items:center; gap:10px; background:#0F3D2E;
+    color:#FAF8F2; padding:12px 14px; }
+  .bk-back { background:transparent; border:0; color:#C9A227; font:inherit; font-size:16px; cursor:pointer; }
+  .bk-t { font-size:14px; font-weight:700; }
+  .bk-pages { padding:6px; text-align:center; }
+  .bk-pg { width:100%; max-width:100%; display:block; margin:0 auto 8px; background:#fff;
+    box-shadow:0 1px 4px rgba(0,0,0,.12); }
+  .bk-load { text-align:center; color:#6f6d63; padding:18px; font-size:14px; }
 </style>
 </head>
 <body>
@@ -45,6 +54,7 @@
 <main id="app"></main>
 <footer>الآيات من مصحف موثّق، والأذكار من «حصن المسلم» بنصّها — والصوت بيتشغّل من الإنترنت.</footer>
 
+<script src="pdf.min.js"></script>
 <script src="../js/islamic-data.js"></script>
 <script src="../js/islamic-core.js"></script>
 <script src="../js/daily-adhkar.js"></script>
@@ -58,6 +68,8 @@
     { k: "sabah",   ic: "☀", t: "أذكار الصباح", d: "١٧ ذكرًا بعدّادها وصوتها" },
     { k: "masa",    ic: "☾", t: "أذكار المساء", d: "١٧ ذكرًا بعدّادها وصوتها" },
     { k: "parents", ic: "⌂", t: "الدعاء للوالدين والأحياء والأموات", d: "دعاء الوالدين، وللميت في صلاة الجنازة — بآياتها ومصادرها" },
+    { k: "istighfar", ic: "✿", t: "الاستغفار", d: "صيغ الاستغفار الثابتة بمصادرها" },
+    { k: "books", ic: "▤", t: "الكتب والأدعية", d: "عشرة كتب جوّه التطبيق — بتفتح من غير إنترنت" },
     { k: "mahmoum", ic: "♥", t: "للمهموم والحزين", d: "الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء" },
     { k: "hisn",    ic: "❁", t: "الأذكار — حصن المسلم", d: "١٣٢ بابًا بنصّها وعددها وصوتها" },
     { k: "surahs",  ic: "☪", t: "السور كاملة", d: "الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة" },
@@ -123,7 +135,9 @@
     var al = el("div", "td", "لو حابب، دي تطبيقات تانية لنفس المؤلف.");
     apps.appendChild(al);
     [["زَاد — رفيقك في رمضان", "https://hussein-zad.github.io/"],
-     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"]].forEach(function (x) {
+     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"],
+     ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],
+     ["نَفَحات — دعاء عند فتح التليفون", "https://hussein-zad.github.io/dl/nafahat.apk"]].forEach(function (x) {
       var b = el("button", "tile");
       b.style.marginTop = "10px";
       b.appendChild(el("div", "tt", x[0]));
@@ -172,13 +186,80 @@
     location.hash = id ? "#/hisn/" + id : "#/hisn";
   });
 
+  var BOOKS = [
+    ["كتب الأدعية والأذكار", "books/bk-01.pdf"],
+    ["جوامع من أدعية النبي ﷺ وتعوذاته", "books/bk-02.pdf"],
+    ["ما لا يسع المسلم جهله", "books/bk-03.pdf"],
+    ["يا باغي الدعاء هاك", "books/bk-04.pdf"],
+    ["الدعاء الشامل من القرآن الكريم والسنة الصحيحة", "books/bk-05.pdf"],
+    ["شمائل النبي صلى الله عليه وسلم", "books/bk-06.pdf"],
+    ["من جوامع دعاء النبي .. بطاقة", "books/bk-07.pdf"],
+    ["١٠٠ دعاء من الكتاب والسنة الصحيحة", "books/bk-08.pdf"],
+    ["خطتك يوم عرفة", "books/bk-09.pdf"],
+    ["بلانر حفظ القرآن الكريم", "books/bk-11.pdf"]
+  ];
+
+  function booksView() {
+    var wrap = el("div");
+    wrap.appendChild(el("h1", null, "الكتب والأدعية"));
+    wrap.appendChild(el("div", "sub", "عشرة كتب جوّه التطبيق، بتفتح من غير إنترنت."));
+    BOOKS.forEach(function (b) {
+      var t = el("button", "tile");
+      t.appendChild(el("div", "ic", "▤"));
+      var tx = el("div");
+      tx.appendChild(el("div", "tt", b[0]));
+      t.appendChild(tx);
+      t.appendChild(el("div", "ar", "‹"));
+      t.onclick = function () { openBook(b[0], b[1]); };
+      wrap.appendChild(t);
+    });
+    return wrap;
+  }
+
+  function openBook(title, url) {
+    var ov = el("div", "bk-ov");
+    var bar = el("div", "bk-bar");
+    var back = el("button", "bk-back", "‹ رجوع");
+    back.onclick = function () { document.body.removeChild(ov); };
+    bar.appendChild(back);
+    bar.appendChild(el("div", "bk-t", title));
+    ov.appendChild(bar);
+    var pages = el("div", "bk-pages");
+    ov.appendChild(pages);
+    var load = el("div", "bk-load", "بيتحمّل…");
+    ov.appendChild(load);
+    document.body.appendChild(ov);
+    if (!window.pdfjsLib) { load.textContent = "مش قادر أفتح الملف"; return; }
+    try {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "pdf.worker.min.js";
+      window.pdfjsLib.getDocument(url).promise.then(function (pdf) {
+        var n = pdf.numPages, i = 0;
+        function next() {
+          if (i >= n) { if (load.parentNode) load.parentNode.removeChild(load); return; }
+          i++;
+          pdf.getPage(i).then(function (page) {
+            var vp = page.getViewport({ scale: 1 });
+            var scale = Math.min(2, ((window.innerWidth || 400) - 8) / vp.width);
+            var v2 = page.getViewport({ scale: scale });
+            var cv = document.createElement("canvas");
+            cv.width = Math.floor(v2.width); cv.height = Math.floor(v2.height);
+            cv.className = "bk-pg";
+            pages.appendChild(cv);
+            page.render({ canvasContext: cv.getContext("2d"), viewport: v2 }).promise.then(next, next);
+          }, next);
+        }
+        next();
+      }, function () { load.textContent = "مش قادر أفتح الملف"; });
+    } catch (e) { load.textContent = "مش قادر أفتح الملف"; }
+  }
+
   function route() {
     var h = (location.hash || "").replace(/^#\/?/, "");
     var parts = h.split("/");
     var k = parts[0] || "";
     if (!k) { home(); document.title = "أذكاري حياتي نجاتي"; return; }
-    if (k === "sabah" || k === "masa" || k === "sleep" || k === "salah" || k === "ruqya" || k === "parents") {
-      var gi = { sabah: 0, masa: 1, sleep: 2, salah: 3, ruqya: 4, parents: 5 }[k];
+    if (k === "sabah" || k === "masa" || k === "sleep" || k === "salah" || k === "ruqya" || k === "parents" || k === "istighfar") {
+      var gi = { sabah: 0, masa: 1, sleep: 2, salah: 3, ruqya: 4, parents: 5, istighfar: 6 }[k];
       mount(function () { return DAILY_ADHKAR_VIEW(gi); });
       document.title = window.DATA.adhkar.groups[gi].t;
       return;
@@ -192,6 +273,7 @@
       } else { mount(function () { return ISL.ui.hisnIndex(); }); document.title = "حصن المسلم"; }
       return;
     }
+    if (k === "books") { mount(booksView); document.title = "الكتب والأدعية"; return; }
     if (k === "surahs") { mount(function () { return ISL.ui.surahs(); }); document.title = "السور كاملة"; return; }
     if (k === "anasheed") { mount(function () { return ISL.ui.anasheed(); }); document.title = "تواشيح وإنشاد"; return; }
     home();

@@ -69,8 +69,9 @@
 
   function minutesOf(h) { return Math.ceil(h * 60); }
   function fmt(min) {
-    var h = Math.floor(min / 60) % 24, m = min % 60;
-    return (h < 10 ? "٠" : "") + ar(h) + ":" + (m < 10 ? "٠" : "") + ar(m);
+    var h24 = Math.floor(min / 60) % 24, m = ((min % 60) + 60) % 60;
+    var h = h24 % 12; if (h === 0) h = 12;
+    return ar(h) + ":" + (m < 10 ? "٠" : "") + ar(m) + (h24 < 12 ? " ص" : " م");
   }
   function ar(n) {
     var d = "٠١٢٣٤٥٦٧٨٩", s = String(n), o = "";
@@ -159,7 +160,7 @@
 
     wrap.appendChild(el("h2", "isl-h2", "الأذان ومواقيت الصلاة"));
     wrap.appendChild(el("div", "isl-intro",
-      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + ". الأذان من تسجيل المسجد الحرام."));
+      "المواقيت بحساب الطريقة المصرية لمدينة " + (ni ? ni.city : city.n) + ". الأذان بصوت الشيخ نصر الدين طوبار."));
 
     var nextBox = el("div", "ad-next");
     nextBox.appendChild(el("div", "ad-next-l", "الأذان القادم"));
@@ -181,7 +182,7 @@
     var playRow = el("div", "isl-acts");
     var play = el("button", "isl-btn", "▶ اسمع الأذان");
     play.onclick = function () {
-      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "أذان المسجد الحرام", null, -1);
+      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "أذان بصوت الشيخ نصر الدين طوبار", null, -1);
     };
     playRow.appendChild(play);
     wrap.appendChild(playRow);

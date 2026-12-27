@@ -117,14 +117,15 @@
       app.appendChild(b);
     });
 
+    if (location.host === "appassets.local") return;
     var c = el("div", "card");
     c.appendChild(el("div", "tt", "التطبيق على أندرويد"));
-    var p = el("div", "td", "حجمه صغير، وبيفتح أحدث نسخة من الصفحة دي على طول — يعني أي إضافة جديدة بتوصلك من غير ما تحدّث التطبيق.");
+    var p = el("div", "td", "التطبيق ده بيشتغل من غير إنترنت خالص: الصفحة وكل الأقسام والصوت جوّاه.");
     c.appendChild(p);
     var a = el("a", "dl");
-    a.href = "https://hussein-zad.github.io/adhkar-1.0.apk";
+    a.href = "https://hussein-zad.github.io/dl/adhkar.apk";
     a.appendChild(document.createTextNode("تحميل التطبيق (APK)"));
-    a.appendChild(el("span", null, "أندرويد ٧ وأحدث · حجم صغير · محتاج إنترنت"));
+    a.appendChild(el("span", null, "أندرويد ٥ وأحدث · بيشتغل أوفلاين"));
     c.appendChild(a);
     c.appendChild(el("div", "note", "بعد التحميل: افتح الملف ووافق على «السماح بالتثبيت من هذا المصدر»."));
     app.appendChild(c);

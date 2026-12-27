@@ -38,9 +38,9 @@
     st.list = list || null;
     st.i = (typeof idx === "number") ? idx : -1;
     st.want = true;
-    audio.src = url;
+    audio.src = (window.ZAD_AUDIO_MAP && window.ZAD_AUDIO_MAP[url]) || url;
     var p = audio.play();
-    if (p && p.catch) p.catch(function () { st.want = false; toast("مش قادر يشغّل الصوت — اتأكد من الإنترنت"); notify(); });
+    if (p && p.catch) p.catch(function () { st.want = false; toast("مش قادر يشغّل الصوت"); notify(); });
     notify();
   }
 

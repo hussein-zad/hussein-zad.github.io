@@ -4,7 +4,8 @@
   "use strict";
   if (window.ISL_ADHAN) return;
 
-  var ADHAN_URL = "https://hussein-zad.github.io/hussein-anis/adhan.mp3";
+  var RADIO_URL = "https://stream.radiojar.com/8s5u5tpdtwzuv";
+  var ADHAN_URL = "adhan.mp3"; /* ملف زَاد نفسه — يشتغل أوفلاين من جوّه التطبيق */
   var NAMES = ["الفجر", "الشروق", "الظهر", "العصر", "المغرب", "العشاء"];
   var PRAYERS = [0, 2, 3, 4, 5]; /* الشروق مش أذان */
 
@@ -294,7 +295,7 @@
     var playRow = el("div", "isl-acts");
     var play = el("button", "isl-btn", "▶ اسمع الأذان");
     play.onclick = function () {
-      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "أذان بصوت الشيخ نصر الدين طوبار", null, -1);
+      if (window.ISL) ISL.audio.toggle(ADHAN_URL, "الأذان — الشيخ نصر الدين طوبار", null, -1);
     };
     playRow.appendChild(play);
     wrap.appendChild(playRow);
@@ -378,6 +379,30 @@
 
     wrap.appendChild(el("div", "isl-note",
       "المواقيت حساب فلكي للطريقة المصرية (الفجر ١٩.٥° — العشاء ١٧.٥°). لو مسجدك بيختلف بدقيقة أو دقيقتين، اتبع أذان مسجدك."));
+
+    /* إذاعة القرآن الكريم — الاستثناء الوحيد اللي محتاج نت */
+    var radioRow = el("div", "isl-acts");
+    var radioBtn = el("button", "isl-btn", "📻 إذاعة القرآن الكريم");
+    radioBtn.onclick = function () {
+      if (typeof navigator !== "undefined" && navigator.onLine === false) {
+        if (window.ISL) ISL.helpers.toast("البث محتاج إنترنت");
+        return;
+      }
+      if (window.ISL) ISL.audio.toggle(RADIO_URL, "إذاعة القرآن الكريم من القاهرة");
+    };
+    radioRow.appendChild(radioBtn);
+    wrap.appendChild(radioRow);
+    wrap.appendChild(el("div", "isl-note",
+      "البث المباشر محتاج إنترنت — ده الاستثناء الوحيد في التطبيق، والباقي كله شغال أوفلاين."));
+
+    /* لينك التطبيق التاني */
+    var crossRow = el("div", "isl-acts");
+    var crossBtn = el("button", "isl-btn ghost", "افتح أنيس");
+    crossBtn.onclick = function () { window.location.href = "https://hussein-zad.github.io/hussein-anis/"; };
+    crossRow.appendChild(crossBtn);
+    wrap.appendChild(crossRow);
+    wrap.appendChild(el("div", "isl-note", "أنيس: أذكار الصباح والمساء، قرآن وأدعية، ومواقيت الصلاة."));
+
     return wrap;
   }
 

@@ -47,15 +47,23 @@
 
 <script src="../js/islamic-data.js"></script>
 <script src="../js/islamic-core.js"></script>
+<script src="../js/daily-adhkar.js"></script>
+<script src="../js/daily-adhkar-audio.js"></script>
+<script src="../js/daily-adhkar-view.js"></script>
 <script>
 (function () {
   "use strict";
   var app = document.getElementById("app");
   var SECTIONS = [
+    { k: "sabah",   ic: "☀", t: "أذكار الصباح", d: "١٧ ذكرًا بعدّادها وصوتها" },
+    { k: "masa",    ic: "☾", t: "أذكار المساء", d: "١٧ ذكرًا بعدّادها وصوتها" },
     { k: "mahmoum", ic: "♥", t: "للمهموم والحزين", d: "الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء" },
     { k: "hisn",    ic: "❁", t: "الأذكار — حصن المسلم", d: "١٣٢ بابًا بنصّها وعددها وصوتها" },
     { k: "surahs",  ic: "☪", t: "السور كاملة", d: "الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة" },
-    { k: "anasheed",ic: "♪", t: "تواشيح وإنشاد", d: "النقشبندي وطوبار — تسجيلاتهم الأصلية" }
+    { k: "anasheed",ic: "♪", t: "تواشيح وإنشاد", d: "النقشبندي وطوبار — تسجيلاتهم الأصلية" },
+    { k: "sleep",   ic: "☁", t: "أذكار النوم", d: "١٠ أذكار قبل ما تنام" },
+    { k: "salah",   ic: "✧", t: "أذكار بعد الصلاة", d: "الأذكار اللي بعد السلام" },
+    { k: "ruqya",   ic: "◈", t: "الرقية الشرعية", d: "الفاتحة والمعوذات وآية الكرسي" }
   ];
 
   function el(tag, cls, txt) {
@@ -70,6 +78,33 @@
     var h = el("h1", null, "الأذكار والدعاء");
     app.appendChild(h);
     app.appendChild(el("div", "sub", "اختار من فين تبدأ. كل قسم شغال لوحده، والصوت فيه واحد واحد أو ورا بعض."));
+    /* الصباح والمساء في المقدمة بعدّاد كل واحد */
+    var hero = el("div", "adhkar-hero");
+    [[0, "أذكار الصباح", "☀", "sabah"], [1, "أذكار المساء", "☾", "masa"]].forEach(function (x) {
+      var gi = x[0];
+      var pr = window.DAILY_PROGRESS ? window.DAILY_PROGRESS(gi) : { done: 0, total: 0, pct: 0 };
+      var c = el("div", "ah-card");
+      c.onclick = function () { location.hash = "#/" + x[3]; };
+      c.appendChild(el("div", "ah-ic", x[2]));
+      c.appendChild(el("div", "ah-t", x[1]));
+      c.appendChild(el("div", "ah-p", pr.done + " / " + pr.total));
+      var bar = el("div", "ah-bar");
+      var fill = el("div", "ah-fill");
+      fill.style.width = pr.pct + "%";
+      bar.appendChild(fill);
+      c.appendChild(bar);
+      var pb = el("button", "ah-play", "▶ اسمع");
+      pb.onclick = function (ev) {
+        if (ev) ev.stopPropagation();
+        var D = window.DATA.adhkar, g = D.groups[gi], map = window.ANIS_ADHKAR_AUDIO || {}, list = [];
+        g.items.forEach(function (it, ii) { var u = map[gi + "-" + ii]; if (u) list.push({ url: u, title: it.t || g.t }); });
+        if (list.length) ISL.audio.playList(list, 0);
+      };
+      c.appendChild(pb);
+      hero.appendChild(c);
+    });
+    app.appendChild(hero);
+
     SECTIONS.forEach(function (s) {
       var b = el("button", "tile");
       b.appendChild(el("div", "ic", s.ic));
@@ -116,6 +151,12 @@
     var parts = h.split("/");
     var k = parts[0] || "";
     if (!k) { home(); document.title = "الأذكار — أ. حسين أيمن محمد"; return; }
+    if (k === "sabah" || k === "masa" || k === "sleep" || k === "salah" || k === "ruqya") {
+      var gi = { sabah: 0, masa: 1, sleep: 2, salah: 3, ruqya: 4 }[k];
+      mount(function () { return DAILY_ADHKAR_VIEW(gi); });
+      document.title = window.DATA.adhkar.groups[gi].t;
+      return;
+    }
     if (k === "mahmoum") { mount(function () { return ISL.ui.mahmoum(); }); document.title = "للمهموم والحزين"; return; }
     if (k === "hisn") {
       if (parts[1]) {

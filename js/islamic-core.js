@@ -586,3 +586,100 @@
     bindChapter: function (fn) { openChapter = fn; }
   };
 })();
+
+/* ---------------------------------------------------- زر «نسخ» لكل ذكر ودعاء */
+(function () {
+  if (window.__ISL_COPY) return;
+  window.__ISL_COPY = 1;
+  var SEL = ".isl-card:not(.isl-nsh), .acard2, .it";
+  var MIN = 12;
+  var st = document.createElement("style");
+  st.textContent =
+    ".cp-btn{font:inherit;font-size:13px;background:#fff;border:1px solid #d9d2c0;color:#0F3D2E;" +
+    "border-radius:10px;padding:6px 12px;cursor:pointer;margin-inline-start:8px;line-height:1.4}" +
+    ".cp-btn:active{background:#f3efe3}" +
+    ".cp-toast{position:fixed;inset-inline:0;bottom:26px;margin:auto;width:max-content;max-width:80%;" +
+    "background:#0F3D2E;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:99999;" +
+    "opacity:0;transition:opacity .18s;pointer-events:none}" +
+    ".cp-toast.on{opacity:.95}";
+  document.head.appendChild(st);
+
+  var tEl = null, tTimer = null;
+  function say(msg) {
+    if (!tEl) { tEl = document.createElement("div"); tEl.className = "cp-toast"; document.body.appendChild(tEl); }
+    tEl.textContent = msg;
+    tEl.classList.add("on");
+    clearTimeout(tTimer);
+    tTimer = setTimeout(function () { tEl.classList.remove("on"); }, 1500);
+  }
+  var BLOCK = /^(DIV|P|LI|H1|H2|H3|H4|H5|SECTION|ARTICLE|TR|TD|HEADER|FOOTER)$/;
+  function walk(n, out) {
+    for (var c = n.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) out.push(c.nodeValue);
+      else if (c.nodeType === 1) {
+        var tag = c.tagName.toUpperCase();
+        if (tag === "BR") { out.push("\n"); continue; }
+        if (c.classList && (c.classList.contains("isl-acts") || c.classList.contains("a2foot") ||
+            c.classList.contains("cp-btn") || tag === "BUTTON")) continue;
+        var blk = BLOCK.test(tag);
+        if (blk) out.push("\n");
+        walk(c, out);
+        if (blk) out.push("\n");
+      }
+    }
+    return out;
+  }
+  function cardText(card) {
+    var raw = walk(card, []).join("").replace(/\u00a0/g, " ");
+    return raw.split("\n").map(function (x) { return x.replace(/[ \t]+/g, " ").trim(); })
+      .filter(function (x) { return x.length; }).join("\n");
+  }
+  function fallback(txt, ok) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select(); try { ta.setSelectionRange(0, txt.length); } catch (e) {}
+    var done = false;
+    try { done = document.execCommand("copy"); } catch (e) { done = false; }
+    document.body.removeChild(ta);
+    ok(done);
+  }
+  function copy(txt, ok) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { ok(true); }, function () { fallback(txt, ok); });
+    } else fallback(txt, ok);
+  }
+  function addBtn(card) {
+    if (card.getAttribute("data-cp")) return;
+    if (cardText(card).length < MIN) return;
+    card.setAttribute("data-cp", "1");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cp-btn"; b.textContent = "نسخ";
+    b.addEventListener("click", function (ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      var txt = cardText(card);
+      if (!txt) return;
+      copy(txt, function (ok) { say(ok ? "اتنسخ" : "مش قادر أنسخ، حدّد النص بإيدك"); });
+    });
+    var acts = card.querySelector(".isl-acts, .a2foot");
+    if (acts) acts.appendChild(b); else card.appendChild(b);
+  }
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    if (root.matches && root.matches(SEL)) addBtn(root);
+    if (root.querySelectorAll) {
+      var xs = root.querySelectorAll(SEL);
+      for (var i = 0; i < xs.length; i++) addBtn(xs[i]);
+    }
+  }
+  function boot() {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++)
+        for (var j = 0; j < ms[i].addedNodes.length; j++) scan(ms[i].addedNodes[j]);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

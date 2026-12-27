@@ -57,6 +57,7 @@
   var SECTIONS = [
     { k: "sabah",   ic: "☀", t: "أذكار الصباح", d: "١٧ ذكرًا بعدّادها وصوتها" },
     { k: "masa",    ic: "☾", t: "أذكار المساء", d: "١٧ ذكرًا بعدّادها وصوتها" },
+    { k: "parents", ic: "⌂", t: "الدعاء للوالدين والأحياء والأموات", d: "دعاء الوالدين، وللميت في صلاة الجنازة — بآياتها ومصادرها" },
     { k: "mahmoum", ic: "♥", t: "للمهموم والحزين", d: "الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء" },
     { k: "hisn",    ic: "❁", t: "الأذكار — حصن المسلم", d: "١٣٢ بابًا بنصّها وعددها وصوتها" },
     { k: "surahs",  ic: "☪", t: "السور كاملة", d: "الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة" },
@@ -117,6 +118,23 @@
       app.appendChild(b);
     });
 
+    var apps = el("div", "card");
+    apps.appendChild(el("div", "tt", "تطبيقات تانية"));
+    var al = el("div", "td", "لو حابب، دي تطبيقات تانية لنفس المؤلف.");
+    apps.appendChild(al);
+    [["زَاد — رفيقك في رمضان", "https://hussein-zad.github.io/"],
+     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"]].forEach(function (x) {
+      var b = el("button", "tile");
+      b.style.marginTop = "10px";
+      b.appendChild(el("div", "tt", x[0]));
+      b.appendChild(el("div", "ar", "↗"));
+      b.onclick = function () {
+        if (window.ZadNative && window.ZadNative.openUrl) { window.ZadNative.openUrl(x[1]); return; }
+        window.open(x[1], "_blank");
+      };
+      apps.appendChild(b);
+    });
+    app.appendChild(apps);
     if (location.host === "appassets.local") return;
     var c = el("div", "card");
     c.appendChild(el("div", "tt", "التطبيق على أندرويد"));
@@ -159,8 +177,8 @@
     var parts = h.split("/");
     var k = parts[0] || "";
     if (!k) { home(); document.title = "أذكاري حياتي نجاتي"; return; }
-    if (k === "sabah" || k === "masa" || k === "sleep" || k === "salah" || k === "ruqya") {
-      var gi = { sabah: 0, masa: 1, sleep: 2, salah: 3, ruqya: 4 }[k];
+    if (k === "sabah" || k === "masa" || k === "sleep" || k === "salah" || k === "ruqya" || k === "parents") {
+      var gi = { sabah: 0, masa: 1, sleep: 2, salah: 3, ruqya: 4, parents: 5 }[k];
       mount(function () { return DAILY_ADHKAR_VIEW(gi); });
       document.title = window.DATA.adhkar.groups[gi].t;
       return;

@@ -500,8 +500,7 @@
 
 
   /* ---------------------------------------------------------- الرقية والأدعية */
-  function ruqya() {
-    var R = window.ISL_RUQYA;
+  function ruqyaView(R) {
     var wrap = el("div", "isl-wrap isl-mahmoum");
     if (!R) { wrap.appendChild(el("div", "isl-intro", "المحتوى مش متحمّل")); return wrap; }
     var head = el("div", "isl-head");
@@ -565,9 +564,10 @@
       wrap.appendChild(card);
     });
 
-    wrap.appendChild(el("div", "isl-note", "الآيات من المصحف الإلكتروني بالخط العثماني، والأدعية من صحيح البخاري ومسلم والسنن بنصّها ورقمها. مفيش نص من غير مصدر."));
     return wrap;
   }
+  function ruqya() { return ruqyaView(window.ISL_RUQYA); }
+  function dhikr() { return ruqyaView(window.ISL_DHIKR); }
 
   /* ---------------------------------------------------------- التصدير */
   window.ISL = {
@@ -578,7 +578,7 @@
       reciter: reciter, setReciter: setReciter
     },
     ui: {
-      mahmoum: mahmoum, ruqya: ruqya, surahs: surahs, hisnIndex: hisnIndex, hisnChapter: hisnChapter,
+      mahmoum: mahmoum, ruqya: ruqya, dhikr: dhikr, surahs: surahs, hisnIndex: hisnIndex, hisnChapter: hisnChapter,
       anasheed: anasheed, counter: counter, playBtn: playBtn, reciterSelect: reciterSelect
     },
     helpers: { el: el, toast: toast, arNum: arNum, suraName: suraName, ayahUrl: ayahUrl },

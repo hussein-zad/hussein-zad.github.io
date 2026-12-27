@@ -59,6 +59,9 @@
   Z.routes.ruqya = function () { return MOUNT; };
   Z.routes["ruqya:after"] = function () { mount(function () { return ISL.ui.ruqya(); }); };
 
+  Z.routes.dhikr = function () { return MOUNT; };
+  Z.routes["dhikr:after"] = function () { mount(function () { return ISL.ui.dhikr(); }); };
+
   Z.routes.surahs = function () { return MOUNT; };
   Z.routes["surahs:after"] = function () { mount(function () { return ISL.ui.surahs(); }); };
 

@@ -171,6 +171,7 @@
     html += '<div class="card" style="padding:12px 14px">' +
       '<a class="item" href="#/mahmoum" style="display:flex"><div class="body"><b>للمهموم والحزين</b><p>الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/ruqya" style="display:flex"><div class="body"><b>الرقية والأدعية</b><p>الرقية الشرعية، أدعية الذرية، الدنيا والآخرة، والرزق — بمصادرها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '<a class="item" href="#/dhikr" style="display:flex"><div class="body"><b>الاستغفار والحمد</b><p>صيغ الاستغفار والحمد والتسبيح والصلاة على النبي ﷺ بمصادرها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/hisn" style="display:flex"><div class="body"><b>حصن المسلم كامل</b><p>١٣٢ بابًا بنصّها وعددها وصوتها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/surahs" style="display:flex"><div class="body"><b>السور كاملة</b><p>الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/anasheed" style="display:flex"><div class="body"><b>تواشيح وإنشاد</b><p>النقشبندي وطوبار</p></div><div style="color:var(--ink-3)">‹</div></a>' +

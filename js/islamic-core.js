@@ -498,6 +498,77 @@
     return wrap;
   }
 
+
+  /* ---------------------------------------------------------- الرقية والأدعية */
+  function ruqya() {
+    var R = window.ISL_RUQYA;
+    var wrap = el("div", "isl-wrap isl-mahmoum");
+    if (!R) { wrap.appendChild(el("div", "isl-intro", "المحتوى مش متحمّل")); return wrap; }
+    var head = el("div", "isl-head");
+    head.appendChild(el("h2", "isl-h2", R.title));
+    wrap.appendChild(head);
+    wrap.appendChild(el("div", "isl-intro", R.intro));
+
+    var nav = el("div", "isl-chips");
+    R.chapters.forEach(function (c) {
+      var b = el("button", "isl-chip", c.ic + " " + c.t);
+      b.onclick = function () {
+        var t = document.getElementById("isl-rq-" + c.id);
+        if (t) {
+          var y = t.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 8;
+          window.scrollTo(0, y);
+        }
+      };
+      nav.appendChild(b);
+    });
+    wrap.appendChild(nav);
+
+    R.chapters.forEach(function (c) {
+      var card = el("div", "isl-card isl-topic");
+      card.id = "isl-rq-" + c.id;
+      var h = el("div", "isl-card-h");
+      h.appendChild(el("div", "isl-t", c.ic + "  " + c.t));
+      card.appendChild(h);
+      if (c.lead) card.appendChild(el("p", "isl-lead", c.lead));
+
+      c.groups.forEach(function (g) {
+        var sec = el("div", "isl-sec");
+        sec.appendChild(el("div", "isl-sec-h", g.t));
+        if (g.note) sec.appendChild(el("div", "isl-note", g.note));
+        g.blocks.forEach(function (b) {
+          if (b.k === "a") {
+            var box = el("div", "isl-ayahbox");
+            if (b.label) box.appendChild(el("div", "isl-lead", b.label));
+            b.parts.forEach(function (p) {
+              box.appendChild(el("div", "isl-ayah-t", p.text));
+              box.appendChild(el("div", "isl-ref", p.refLabel));
+            });
+            sec.appendChild(box);
+          } else if (b.k === "d") {
+            var dbox = el("div", "isl-dua");
+            if (b.label) dbox.appendChild(el("div", "isl-lead", b.label));
+            dbox.appendChild(el("div", "isl-dua-t", b.text));
+            var foot = el("div", "isl-dua-f");
+            foot.appendChild(el("span", "isl-ref", b.src || ""));
+            dbox.appendChild(foot);
+            sec.appendChild(dbox);
+          } else {
+            var sbox = el("div", "isl-story");
+            sbox.appendChild(el("div", "isl-story-t", b.label));
+            sbox.appendChild(el("p", "isl-story-b", b.body));
+            if (b.src) sbox.appendChild(el("div", "isl-ref", b.src));
+            sec.appendChild(sbox);
+          }
+        });
+        card.appendChild(sec);
+      });
+      wrap.appendChild(card);
+    });
+
+    wrap.appendChild(el("div", "isl-note", "الآيات من المصحف الإلكتروني بالخط العثماني، والأدعية من صحيح البخاري ومسلم والسنن بنصّها ورقمها. مفيش نص من غير مصدر."));
+    return wrap;
+  }
+
   /* ---------------------------------------------------------- التصدير */
   window.ISL = {
     data: D,
@@ -507,7 +578,7 @@
       reciter: reciter, setReciter: setReciter
     },
     ui: {
-      mahmoum: mahmoum, surahs: surahs, hisnIndex: hisnIndex, hisnChapter: hisnChapter,
+      mahmoum: mahmoum, ruqya: ruqya, surahs: surahs, hisnIndex: hisnIndex, hisnChapter: hisnChapter,
       anasheed: anasheed, counter: counter, playBtn: playBtn, reciterSelect: reciterSelect
     },
     helpers: { el: el, toast: toast, arNum: arNum, suraName: suraName, ayahUrl: ayahUrl },

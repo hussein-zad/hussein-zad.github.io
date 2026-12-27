@@ -56,6 +56,9 @@
   Z.routes.mahmoum = function () { return MOUNT; };
   Z.routes["mahmoum:after"] = function () { mount(function () { return ISL.ui.mahmoum(); }); };
 
+  Z.routes.ruqya = function () { return MOUNT; };
+  Z.routes["ruqya:after"] = function () { mount(function () { return ISL.ui.ruqya(); }); };
+
   Z.routes.surahs = function () { return MOUNT; };
   Z.routes["surahs:after"] = function () { mount(function () { return ISL.ui.surahs(); }); };
 

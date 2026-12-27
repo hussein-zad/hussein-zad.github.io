@@ -167,6 +167,13 @@
 
   Z.routes.adhkar = function () {
     var html = Z.sectionTitle("الأذكار والدعاء");
+    /* أبواب الأذكار الموسّعة */
+    html += '<div class="card" style="padding:12px 14px">' +
+      '<a class="item" href="#/mahmoum" style="display:flex"><div class="body"><b>للمهموم والحزين</b><p>الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '<a class="item" href="#/hisn" style="display:flex"><div class="body"><b>حصن المسلم كامل</b><p>١٣٢ بابًا بنصّها وعددها وصوتها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '<a class="item" href="#/surahs" style="display:flex"><div class="body"><b>السور كاملة</b><p>الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '<a class="item" href="#/anasheed" style="display:flex"><div class="body"><b>تواشيح وإنشاد</b><p>النقشبندي وطوبار</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '</div>';
     html += '<div class="chips">';
     Object.keys(TAB_NAMES).forEach(function (k) {
       html += '<button class="chip ' + (adhTab === k ? "on" : "") + '" data-act="adhTab" data-tab="' + k + '">' + esc(TAB_NAMES[k]) + '</button>';
@@ -176,9 +183,10 @@
     var items = catItems(adhTab), c = counts();
     var doneAll = catDone(adhTab);
     html += '<div class="card"><div class="row between"><h3 style="margin:0">' + esc(TAB_NAMES[adhTab]) + '</h3>' +
-      '<span class="sub">' + num(items.filter(function (it) { return (c[it.id] || 0) >= it.count; }).length) + ' / ' + num(items.length) + '</span></div>' +
+      '<span class="sub" id="adhProgress">' + num(items.filter(function (it) { return (c[it.id] || 0) >= it.count; }).length) + ' / ' + num(items.length) + '</span></div>' +
       '<button class="btn ' + (doneAll ? "soft" : "ghost") + ' block sm" style="margin-top:10px" data-act="markAdhkar" data-tab="' + adhTab + '">' +
-      (doneAll ? "أتممت هذا القسم اليوم" : "تسجيل إتمام هذا القسم") + '</button></div>';
+      (doneAll ? "أتممت هذا القسم اليوم" : "تسجيل إتمام هذا القسم") + '</button>' +
+      '<button class="btn ghost block sm" style="margin-top:8px" data-act="playTab" data-tab="' + adhTab + '">▶ اسمع القسم كله ورا بعض</button></div>';
 
     items.forEach(function (it, idx) {
       var cnt = c[it.id] || 0;
@@ -193,6 +201,7 @@
         '<div class="foot">' +
         (adhTab === "duas" ? '<button class="count-btn ' + (cnt ? "done" : "") + '" data-act="incDhikr" data-id="' + it.id + '" data-max="' + it.count + '">' + (cnt ? "تم الدعاء" : "دعوتُ بها") + '</button>'
           : '<button class="count-btn ' + (done ? "done" : "") + '" data-act="incDhikr" data-id="' + it.id + '" data-max="' + it.count + '">' + (done ? "تم" : num(cnt) + " / " + num(it.count)) + '</button>') +
+        (window.ZAD_ADHKAR_AUDIO && ZAD_ADHKAR_AUDIO.has(it.id) ? '<button class="count-btn" data-act="playDhikr" data-id="' + it.id + '" data-title="' + esc(src || "ذكر") + '">▶</button>' : '') +
         (cnt > 0 && !done ? '<span class="sub">اضغط للتسبيح</span>' : '') +
         '</div></div>';
     });
@@ -260,14 +269,27 @@
       var c = counts();
       c[id] = Math.min((c[id] || 0) + 1, max);
       Z.save(); Z.haptic(12);
-      if (c[id] >= max) {
+      var done = c[id] >= max;
+      /* التحديث في مكانه: الصفحة ما تترسمش تاني، فمافيش رجوع لفوق */
+      if (adhTab === "duas") {
+        el.textContent = done ? "تم الدعاء" : "دعوتُ بها";
+      } else {
+        el.textContent = done ? "تم" : num(c[id]) + " / " + num(max);
+      }
+      if (done) el.classList.add("done"); else el.classList.remove("done");
+      var prog = document.getElementById("adhProgress");
+      if (prog) {
+        var its = catItems(adhTab), got = 0;
+        for (var i = 0; i < its.length; i++) { if ((c[its[i].id] || 0) >= its[i].count) got++; }
+        prog.textContent = num(got) + " / " + num(its.length);
+      }
+      if (done) {
         Z.toast("تم ✓");
         if (catDone(adhTab)) {
           var n = Z.todayIndex();
           if (n >= 1 && n <= Z.S.settings.monthDays) { Z.day(n).tasks.adhkar = true; Z.save(); }
         }
       }
-      Z.route();
     },
     markAdhkar: function (el) {
       var tab = el.getAttribute("data-tab"), c = counts();

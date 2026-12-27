@@ -1,0 +1,174 @@
+/* ISL — تنسيق مشترك للأذكار والسور والمهموم (زَاد / أنيس / صفحة الأذكار) */
+.isl-wrap {
+  --isl-ink: #0f3d2e;
+  --isl-gold: #c9a227;
+  --isl-bg: #faf8f2;
+  --isl-card: #ffffff;
+  --isl-line: #e6dfcf;
+  --isl-soft: #6f6d63;
+  --isl-red: #9b2c2c;
+  direction: rtl;
+  color: var(--isl-ink);
+  font-family: "Noto Naskh Arabic", "Amiri", "Droid Arabic Naskh", serif;
+  line-height: 1.9;
+  background: var(--isl-bg);
+  border-radius: 18px;
+  padding: 14px 12px 90px;
+  margin: 0 0 6px;
+}
+.isl-wrap.isl-dark {
+  --isl-ink: #f6efdf;
+  --isl-gold: #d9b775;
+  --isl-bg: #0b3b2e;
+  --isl-card: #0f4a39;
+  --isl-line: #1d5c48;
+  --isl-soft: #b9c9c1;
+}
+.isl-wrap * { box-sizing: border-box; }
+
+.isl-head { display: flex; align-items: center; gap: 8px; margin: 6px 0 2px; }
+.isl-h2 { font-size: 22px; margin: 0; font-weight: 700; }
+.isl-intro { font-size: 15px; color: var(--isl-soft); margin: 6px 0 14px; }
+
+.isl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.isl-chip {
+  font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 999px;
+  background: var(--isl-card); color: var(--isl-ink);
+  border: 1px solid var(--isl-line); cursor: pointer;
+}
+.isl-chip:active { transform: scale(.97); }
+
+.isl-card {
+  background: var(--isl-card); border: 1px solid var(--isl-line);
+  border-radius: 16px; padding: 16px; margin: 0 0 14px;
+  box-shadow: 0 1px 3px rgba(15, 61, 46, .06);
+}
+.isl-card-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.isl-t { font-size: 18px; font-weight: 700; }
+.isl-badge {
+  font-size: 12.5px; padding: 3px 9px; border-radius: 999px;
+  background: rgba(201, 162, 39, .16); color: var(--isl-gold); font-weight: 700;
+}
+.isl-lead { font-size: 15.5px; margin: 6px 0 10px; }
+.isl-sec { margin-top: 14px; }
+.isl-sec-h {
+  font-size: 14px; font-weight: 700; color: var(--isl-gold);
+  border-bottom: 1px solid var(--isl-line); padding-bottom: 6px; margin-bottom: 10px;
+}
+.isl-note { font-size: 13px; color: var(--isl-soft); margin: 16px 0 0; text-align: center; }
+.isl-ref { font-size: 12.5px; color: var(--isl-soft); }
+
+/* آية */
+.isl-ayahbox { border-right: 3px solid var(--isl-gold); padding: 4px 10px 4px 0; margin: 0 0 12px; }
+.isl-ayahbox .isl-ayah-t { font-size: 18px; line-height: 2.1; display: block; margin-bottom: 4px; }
+
+/* قصة */
+.isl-story { background: rgba(201, 162, 39, .07); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.isl-story-t { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+.isl-story-b { font-size: 15.5px; margin: 0 0 6px; }
+
+/* دعاء */
+.isl-dua { border: 1px dashed var(--isl-line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
+.isl-dua-t { font-size: 16.5px; line-height: 2; }
+.isl-dua-f { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* خطوات */
+.isl-steps { margin: 6px 0 0; padding-inline-start: 20px; }
+.isl-steps li { font-size: 15.5px; margin-bottom: 6px; }
+
+/* القرآن */
+.isl-quran { margin: 8px 0; }
+.isl-ayah { display: block; font-size: 19px; line-height: 2.15; margin-bottom: 6px; }
+.isl-ayah-n {
+  display: inline-block; min-width: 24px; font-size: 12px; color: var(--isl-gold);
+  vertical-align: top; margin-inline-end: 4px;
+}
+.isl-ayah-t { }
+
+/* أزرار */
+.isl-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.isl-btn {
+  font: inherit; font-size: 14.5px; padding: 10px 14px; border-radius: 12px;
+  background: var(--isl-ink); color: var(--isl-bg); border: 0; cursor: pointer;
+}
+.isl-btn.ghost { background: transparent; color: var(--isl-ink); border: 1px solid var(--isl-line); }
+.isl-play {
+  font: inherit; font-size: 13px; line-height: 1; padding: 8px 10px; border-radius: 999px;
+  background: rgba(15, 61, 46, .08); color: var(--isl-ink); border: 1px solid var(--isl-line); cursor: pointer;
+  min-width: 38px;
+}
+.isl-play.sm { padding: 6px 9px; font-size: 12px; }
+.isl-play.on { background: var(--isl-gold); color: #fff; border-color: var(--isl-gold); }
+.isl-count {
+  font: inherit; font-size: 14px; padding: 9px 14px; border-radius: 12px;
+  background: rgba(15, 61, 46, .06); color: var(--isl-ink);
+  border: 1px solid var(--isl-line); cursor: pointer; font-weight: 700;
+}
+.isl-count.done { background: rgba(201, 162, 39, .18); border-color: var(--isl-gold); color: var(--isl-gold); }
+.isl-back { font: inherit; font-size: 20px; background: none; border: 0; color: var(--isl-ink); cursor: pointer; padding: 0 6px 0 0; }
+
+/* قائمة الأبواب */
+.isl-chlist { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.isl-chrow {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: right;
+  font: inherit; font-size: 15px; padding: 11px 12px; border-radius: 12px;
+  background: var(--isl-card); color: var(--isl-ink); border: 1px solid var(--isl-line); cursor: pointer;
+}
+.isl-chrow:active { background: rgba(201, 162, 39, .1); }
+.isl-chn { font-size: 12px; color: var(--isl-gold); min-width: 26px; }
+.isl-cht { flex: 1; }
+.isl-chc { font-size: 12px; color: var(--isl-soft); }
+.isl-chnum { font-size: 12px; color: var(--isl-soft); }
+.isl-dhikr .isl-dua-t { font-size: 16px; }
+
+/* التواشيح */
+.isl-nsh { padding: 12px 14px; }
+.isl-nsh-t { font-size: 16px; font-weight: 700; }
+
+/* اختيار القارئ */
+.isl-rec { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; font-size: 14px; }
+.isl-rec-s {
+  font: inherit; font-size: 14px; padding: 8px 10px; border-radius: 10px;
+  background: var(--isl-card); color: var(--isl-ink); border: 1px solid var(--isl-line);
+}
+
+/* شريط التشغيل */
+.isl-bar {
+  position: fixed; inset-inline: 0; bottom: 0; z-index: 9999;
+  display: none; align-items: center; gap: 10px;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(15, 61, 46, .97); color: #f7f3e6;
+  font-family: "Noto Naskh Arabic", "Amiri", serif;
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, .25);
+}
+.isl-bar.on { display: flex; }
+.isl-bar-m { flex: 1; min-width: 0; }
+.isl-bar-t { font-size: 14.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.isl-bar-s { font-size: 12px; opacity: .8; }
+.isl-bar-c { display: flex; gap: 4px; }
+.isl-bar-b {
+  font: inherit; font-size: 15px; width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14); color: #fff; border: 0; cursor: pointer;
+}
+.isl-bar-x { background: rgba(255, 255, 255, .07); }
+.isl-bar-p { position: absolute; inset-inline: 0; top: 0; height: 3px; background: rgba(255, 255, 255, .18); }
+.isl-bar-pi { height: 3px; width: 0; background: var(--isl-gold, #c9a227); transition: width .2s linear; }
+
+/* تنبيه */
+.isl-toast {
+  position: fixed; bottom: 84px; inset-inline: 0; margin: 0 auto; width: max-content; max-width: 88%;
+  background: rgba(15, 61, 46, .96); color: #fff; padding: 10px 16px; border-radius: 999px;
+  font-family: "Noto Naskh Arabic", "Amiri", serif; font-size: 14px;
+  opacity: 0; transform: translateY(8px); transition: .25s; pointer-events: none; z-index: 10000;
+}
+.isl-toast.on { opacity: 1; transform: none; }
+
+.isl-bismillah {
+  text-align: center; font-size: 17px; color: var(--isl-gold);
+  margin: 2px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--isl-line);
+}
+.isl-anis-bar { display: flex; align-items: center; padding: 4px 8px 0; }
+.isl-anis-bar .back {
+  background: none; border: 0; color: inherit; font-size: 26px; line-height: 1;
+  padding: 4px 10px; cursor: pointer; font-family: inherit;
+}

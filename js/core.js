@@ -227,7 +227,7 @@
   routes.home = function () {
     var n = todayIndex(), md = S.settings.monthDays;
     var pct = overallPct();
-    var html = "";
+    var html = '<div id="adhan-strip"></div>';
     if (n === 0) {
       var st = parseDate(S.settings.startDate);
       var days = st ? Math.max(0, Math.ceil((st - new Date()) / 86400000)) : 0;
@@ -312,6 +312,7 @@
   /* ---------- MORE ---------- */
   routes.more = function () {
     var items = [
+      ["#/adhan", "i-moon", "الأذان ومواقيت الصلاة", "مواقيت اليوم والأذان من المسجد الحرام"],
       ["#/mahmoum", "i-heart", "للمهموم والحزين", "الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء"],
       ["#/hisn", "i-beads", "حصن المسلم كامل", "١٣٢ بابًا بنصّها وعددها وصوتها"],
       ["#/surahs", "i-quran", "السور كاملة", "الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة"],

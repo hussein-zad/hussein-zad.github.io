@@ -62,6 +62,20 @@
   Z.routes.anasheed = function () { return MOUNT; };
   Z.routes["anasheed:after"] = function () { mount(function () { return ISL.ui.anasheed(); }); };
 
+  Z.routes.adhan = function () { return MOUNT; };
+  Z.routes["adhan:after"] = function () {
+    if (window.ISL_ADHAN) mount(function () { return ISL_ADHAN.view(); });
+  };
+  Z.routes["home:after"] = function () {
+    var box = document.getElementById("adhan-strip");
+    if (!box || !window.ISL_ADHAN) return;
+    box.innerHTML = "";
+    box.appendChild(ISL_ADHAN.strip());
+    var go = box.querySelector(".ps-go");
+    if (go) go.onclick = function () { location.hash = "#/adhan"; };
+    box.querySelector(".prayer-strip").onclick = function () { location.hash = "#/adhan"; };
+  };
+
   Z.routes.hisn = function (arg) { return MOUNT; };
   Z.routes["hisn:after"] = function (arg) {
     var id = parseInt(arg, 10);

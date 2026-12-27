@@ -1,5 +1,5 @@
 /* زَاد – service worker: التطبيق والمكتبة يفتحوا أوفلاين بعد أول زيارة */
-var CACHE = 'zad-v9';
+var CACHE = 'zad-v10';
 var SHELL = [
 "./",
 "index.html",
@@ -28,7 +28,8 @@ var SHELL = [
 "css/islamic-core.css",
 "js/islamic-data.js",
 "js/islamic-core.js",
-"js/zad-islamic.js"
+"js/zad-islamic.js",
+"js/adhan.js"
 ];
 var BOOKS = [
 "books/adiya-nabi.pdf",

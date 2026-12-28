@@ -551,6 +551,15 @@
             foot.appendChild(el("span", "isl-ref", b.src || ""));
             dbox.appendChild(foot);
             sec.appendChild(dbox);
+          } else if (b.k === "aud") {
+            var abox = el("div", "isl-ayahbox isl-audbox");
+            if (b.label) abox.appendChild(el("div", "isl-lead", b.label));
+            if (b.note) abox.appendChild(el("div", "isl-note", b.note));
+            var arow = el("div", "isl-audrow");
+            arow.appendChild(playBtn(b.src, b.label || "تشغيل", null, 0, "isl-audbtn"));
+            if (b.dur) arow.appendChild(el("span", "isl-audlbl", b.dur));
+            abox.appendChild(arow);
+            sec.appendChild(abox);
           } else {
             var sbox = el("div", "isl-story");
             sbox.appendChild(el("div", "isl-story-t", b.label));

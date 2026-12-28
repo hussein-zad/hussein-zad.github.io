@@ -85,6 +85,7 @@
 
   /* كارت «تطبيقات تانية» في آخر الصفحة الرئيسية */
   var OTHER_APPS = [
+    ["حمّل زَاد — أحدث نسخة (APK)", "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/zad-2.21/zad.apk"],
     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"],
     ["أذكاري حياتي نجاتي", "https://hussein-zad.github.io/adhkar/"],
     ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],

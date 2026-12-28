@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إذاعة القرآن الكريم من القاهرة</title>
+<meta name="theme-color" content="#0a1613">
+<meta name="description" content="البثّ المباشر لإذاعة القرآن الكريم من القاهرة، في صفحة واحدة صغيرة، من غير إعلانات.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إذاعة القرآن">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --bg:#0a1613;
+    --ink:#f2ebdd;
+    --dim:#93aaa1;
+    --gold:#c8a54a;
+    --line:rgba(242,235,221,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(130% 70% at 50% -8%, #16362e 0%, rgba(10,22,19,0) 62%), var(--bg);
+    color:var(--ink);
+    font-family:"Noto Naskh Arabic","Traditional Arabic","Segoe UI",Tahoma,"Droid Arabic Naskh",serif;
+    padding:calc(20px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    opacity:.055;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M28 4 33 23 52 28 33 33 28 52 23 33 4 28 23 23Z' fill='none' stroke='%23c8a54a' stroke-width='1'/%3E%3C/svg%3E");
+    background-size:56px 56px;
+  }
+  main{width:100%;max-width:400px;position:relative}
+
+  .kicker{
+    margin:4px 0 10px;
+    font-size:12.5px;
+    letter-spacing:.16em;
+    color:var(--gold);
+    opacity:.9;
+  }
+  .intro{
+    margin:0;
+    font-size:15px;
+    line-height:1.95;
+    color:#d9d0bf;
+  }
+
+  .deck{margin-top:18px;text-align:center}
+
+  .arch{
+    position:relative;
+    width:min(66vw,238px);
+    aspect-ratio:1 / 1.14;
+    margin:0 auto;
+    border:1px solid rgba(200,165,74,.30);
+    border-radius:50% 50% 8px 8px / 44% 44% 8px 8px;
+    display:grid;
+    place-items:center;
+  }
+  .arch::after{
+    content:"";
+    position:absolute;
+    inset:9px;
+    border:1px solid rgba(200,165,74,.13);
+    border-radius:inherit;
+    pointer-events:none;
+  }
+
+  .play{
+    -webkit-tap-highlight-color:transparent;
+    width:96px;height:96px;border-radius:50%;
+    border:1px solid rgba(200,165,74,.55);
+    background:radial-gradient(circle at 34% 28%, #1e4b40 0%, #0d2a23 70%);
+    color:var(--gold);
+    display:grid;place-items:center;
+    box-shadow:0 0 0 7px rgba(200,165,74,.06), 0 14px 34px rgba(0,0,0,.45);
+    transition:transform .16s ease, box-shadow .25s ease;
+    cursor:pointer;
+  }
+  .play:active{transform:scale(.965)}
+  .play svg{width:38px;height:38px;fill:currentColor}
+  .play .pause-ic{display:none}
+  body.playing .play .play-ic{display:none}
+  body.playing .play .pause-ic{display:block}
+  body.playing .play{box-shadow:0 0 0 7px rgba(200,165,74,.10), 0 0 42px rgba(200,165,74,.18), 0 14px 34px rgba(0,0,0,.45)}
+
+  .status{
+    margin:18px 0 0;
+    font-size:13.5px;
+    color:var(--dim);
+    min-height:20px;
+  }
+  .status.wait{color:var(--gold);opacity:.85}
+  .status.live{color:#7fd6a5}
+  .status.err{color:#e2a08a}
+  .status.live::before{
+    content:"";
+    display:inline-block;
+    width:6px;height:6px;border-radius:50%;
+    background:#5ec08a;
+    margin-inline-end:8px;
+    vertical-align:middle;
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  h1{
+    margin:6px 0 0;
+    font-size:clamp(25px,7.2vw,30px);
+    font-weight:600;
+    line-height:1.4;
+    letter-spacing:0;
+  }
+  h1 span{display:block;font-size:.72em;color:#d7cbb4}
+  .meta{margin:8px 0 0;font-size:12.5px;color:var(--dim)}
+
+  .bar{
+    margin-top:26px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .vl{font-size:12.5px;color:var(--dim);flex:0 0 auto}
+  #vol{
+    -webkit-appearance:none;appearance:none;
+    flex:1 1 auto;height:2px;border-radius:2px;
+    background:rgba(242,235,221,.18);
+    accent-color:var(--gold);
+    margin:0;
+  }
+  #vol::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:15px;height:15px;border-radius:50%;
+    background:var(--gold);
+    border:none;
+    box-shadow:0 0 0 4px rgba(200,165,74,.14);
+  }
+  #vol::-moz-range-thumb{
+    width:15px;height:15px;border-radius:50%;background:var(--gold);border:none;
+  }
+  .sleepbtn{
+    flex:0 0 auto;
+    font:inherit;font-size:12.5px;
+    color:#d7cbb4;
+    background:none;
+    border:1px solid rgba(242,235,221,.20);
+    border-radius:2px;
+    padding:7px 11px;
+    cursor:pointer;
+  }
+  .sleepbtn:active{background:rgba(242,235,221,.06)}
+
+  .sleeprow[hidden]{display:none}
+  .sleeprow{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:10px;
+    justify-content:flex-end;
+  }
+  .sleeprow button{
+    font:inherit;font-size:12.5px;
+    color:var(--dim);
+    background:none;border:none;
+    padding:6px 2px;
+    border-bottom:1px solid rgba(242,235,221,.14);
+    cursor:pointer;
+  }
+  .sleeprow button:active{color:var(--gold)}
+
+  footer{
+    margin-top:30px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    font-size:12.5px;
+    line-height:1.9;
+    color:var(--dim);
+  }
+  footer p{margin:0 0 8px}
+  footer a{color:#cdb06a;text-decoration:none;border-bottom:1px solid rgba(205,176,106,.35)}
+  .sig{
+    margin:16px 0 0;
+    font-family:"Traditional Arabic","Noto Naskh Arabic",serif;
+    font-size:19px;
+    color:var(--gold);
+    opacity:.75;
+    letter-spacing:.02em;
+  }
+
+
+  /* ---------- قسم «تطبيقاتي» ---------- */
+  .apps{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .apps-h{margin:0 0 6px;font-size:19px;color:var(--gold);font-weight:600}
+  .apps-sub{margin:0 0 14px;font-size:13.5px;color:var(--dim)}
+  .apps-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .app{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px}
+  .app-a{display:block;padding:14px 16px;text-decoration:none;color:inherit}
+  .app-n{display:block;font-size:16.5px;color:var(--ink);margin-bottom:4px}
+  .app-d{display:block;font-size:13.5px;line-height:1.95;color:#c6bcab}
+  .app-l{display:block;margin-top:9px;font-size:11.5px;color:var(--gold);opacity:.85;
+    direction:ltr;text-align:left;word-break:break-all;border-bottom:1px solid rgba(200,165,74,.3);
+    padding-bottom:2px}
+  .app-a:active{opacity:.85}
+
+  #v{
+    position:fixed;
+    width:1px;height:1px;
+    left:-10px;bottom:-10px;
+    opacity:0.01;
+    pointer-events:none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">بثّ مباشر من القاهرة</p>
+  <p class="intro">عملت الصفحة دي صدقة جارية لي، ولخالي محمد حسني رحمه الله، وللمسلمين أجمعين. بتفتحها تسمع إذاعة القرآن الكريم على طول، من غير ما تلفّ حوالين مواقع فيها إعلانات.</p>
+
+  <section class="deck">
+    <div class="arch">
+      <button id="play" class="play" type="button" aria-label="تشغيل البثّ">
+        <svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.2 4.9v14.2c0 .8.9 1.3 1.6.8l10.4-7.1c.6-.4.6-1.2 0-1.6L9.8 4.1c-.7-.5-1.6 0-1.6.8Z"/></svg>
+        <svg class="pause-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+      </button>
+    </div>
+    <p id="status" class="status">جاهزة — دوس تشغيل</p>
+    <h1>إذاعة القرآن الكريم<span>من القاهرة</span></h1>
+    <p class="meta">البثّ المباشر · ٩٨.٢ FM في القاهرة</p>
+  </section>
+
+  <section class="bar">
+    <label class="vl" for="vol">الصوت</label>
+    <input id="vol" type="range" min="0" max="100" step="1" value="90" aria-label="مستوى الصوت">
+    <button id="sleepBtn" class="sleepbtn" type="button">مؤقت النوم</button>
+  </section>
+  <div id="sleepRow" class="sleeprow" hidden>
+    <button type="button" data-min="15">١٥ دقيقة</button>
+    <button type="button" data-min="30">٣٠ دقيقة</button>
+    <button type="button" data-min="60">ساعة</button>
+    <button type="button" data-min="0">إلغاء</button>
+  </div>
+
+
+  <section class="apps" id="apps">
+    <h2 class="apps-h">تطبيقاتي</h2>
+    <p class="apps-sub">تطبيقات دينية عملتها، كلها شغالة من غير نت.</p>
+    <ul class="apps-list">
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/" target="_blank" rel="noopener">
+          <span class="app-n">زَاد</span>
+          <span class="app-d">رحلة تزكية النفس في ٣٠ يوم: قرآن وأذكار وسبحة، ومكتبة كتب إسلامية تقراها من غير نت.</span>
+          <span class="app-l">hussein-zad.github.io ↗</span>
+        </a>
+      </li>
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/hussein-anis/" target="_blank" rel="noopener">
+          <span class="app-n">أنيس</span>
+          <span class="app-d">رفيقك في كل حال: أذكار الصباح والمساء في وقتها، ودعاء يناسب اللي أنت فيه، ومكتبة كتب.</span>
+          <span class="app-l">hussein-zad.github.io/hussein-anis ↗</span>
+        </a>
+      </li>
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/adhkar/" target="_blank" rel="noopener">
+          <span class="app-n">أذكاري حياتي نجاتي</span>
+          <span class="app-d">أذكار وأدعية اليوم كاملة بالصوت، مع دعاء للوالدين والأحياء والأموات، وكتب أدعية أوفلاين.</span>
+          <span class="app-l">hussein-zad.github.io/adhkar ↗</span>
+        </a>
+      </li>
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/hussein-salahi/" target="_blank" rel="noopener">
+          <span class="app-n">صلاتي حياتي</span>
+          <span class="app-d">مواقيت الصلاة لبلدك، والأذان في وقته، واتجاه القبلة، وتنبيه قبل الصلاة.</span>
+          <span class="app-l">hussein-zad.github.io/hussein-salahi ↗</span>
+        </a>
+      </li>
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/dl/nafahat.apk" target="_blank" rel="noopener">
+          <span class="app-n">نَفَحات</span>
+          <span class="app-d">دعاء يظهرلك كل ما تفتح تليفونك، ومعاه مكتبة أدعية وكتب.</span>
+          <span class="app-l">hussein-zad.github.io/dl/nafahat.apk ↗</span>
+        </a>
+      </li>
+      <li class="app">
+        <a class="app-a" href="https://hussein-zad.github.io/baqara/" target="_blank" rel="noopener">
+          <span class="app-n">سورة البقرة</span>
+          <span class="app-d">مصحف التهجد لسورة البقرة، مع تفسير النابلسي وأسرار السورة.</span>
+          <span class="app-l">hussein-zad.github.io/baqara ↗</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>الصوت جاي من البثّ الرسمي بتاع الهيئة الوطنية للإعلام. لو النت قطع، البثّ بيقف لوحده — دوس تشغيل تاني.</p>
+    <p>بيشتغل على النت بس. <a href="https://misrquran.gov.eg" target="_blank" rel="noopener">الموقع الرسمي للإذاعة</a></p>
+    <p id="installhint">عشان يفضل شغّال وانت بتعمل حاجة تانية على الموبايل، ضيفه على الشاشة الرئيسية من قائمة المتصفح، وافتحه من الأيقونة.</p>
+    <p class="sig">حسين أيمن</p>
+  </footer>
+
+  <video id="v" playsinline preload="none" aria-hidden="true"></video>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var SRC = "https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8";
+  var STATION = "إذاعة القرآن الكريم من القاهرة";
+
+  var v = document.getElementById("v");
+  var btn = document.getElementById("play");
+  var statusEl = document.getElementById("status");
+  var volEl = document.getElementById("vol");
+  var sleepBtn = document.getElementById("sleepBtn");
+  var sleepRow = document.getElementById("sleepRow");
+
+  var hls = null;
+  var attached = false;
+  var want = false;
+  var retries = 0;
+  var seekOnPlay = false;
+  var customMsg = null;
+
+  var VOL_KEY = "quran.vol";
+  var vol = 0.9;
+  try {
+    var saved = parseFloat(localStorage.getItem(VOL_KEY));
+    if (saved >= 0 && saved <= 1) vol = saved;
+  } catch (e) {}
+  v.volume = vol;
+  volEl.value = String(Math.round(vol * 100));
+
+  function ar(n) {
+    return String(n).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+  }
+  function say(t, cls) {
+    statusEl.textContent = t;
+    statusEl.className = "status" + (cls ? " " + cls : "");
+  }
+  function fail(msg) {
+    want = false;
+    document.body.classList.remove("playing");
+    say(msg, "err");
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "paused"; } catch (e) {} }
+  }
+
+  function ensureHls(cb) {
+    if (window.Hls) { cb(); return; }
+    var s = document.createElement("script");
+    s.src = "./hls.light.min.js";
+    s.onload = cb;
+    s.onerror = function () { fail("مش عارف أحمّل المشغّل. جرّب تاني."); };
+    document.head.appendChild(s);
+  }
+
+  function attach() {
+    if (attached) return;
+    attached = true;
+    if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls({
+        enableWorker: true,
+        lowLatencyMode: false,
+        backBufferLength: 0,
+        maxBufferLength: 16,
+        manifestLoadingTimeOut: 12000
+      });
+      hls.on(window.Hls.Events.ERROR, function (ev, data) {
+        if (!data || !data.fatal) return;
+        if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR) {
+          hls.recoverMediaError();
+          return;
+        }
+        if (retries < 2) {
+          retries++;
+          say("النت بيهنج… بحاول تاني", "wait");
+          setTimeout(function () {
+            if (!hls) return;
+            try { hls.stopLoad(); hls.startLoad(); } catch (e) {}
+          }, 1800);
+          return;
+        }
+        fail("البثّ وقف. دوس تشغيل تاني.");
+      });
+      hls.loadSource(SRC);
+      hls.attachMedia(v);
+    } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = SRC;
+    } else {
+      fail("المتصفح ده مش عارف يشغّل البثّ.");
+    }
+  }
+
+  function play() {
+    want = true;
+    customMsg = null;
+    seekOnPlay = true;
+    say("بتوصّل…", "wait");
+    ensureHls(function () {
+      attach();
+      var p = v.play();
+      if (p && p.then) {
+        p.then(function () { retries = 0; }).catch(function () {
+          if (want) fail("مش عارف يبدأ. دوس تشغيل تاني.");
+        });
+      }
+    });
+  }
+
+  function stop(msg) {
+    want = false;
+    customMsg = msg || null;
+    v.pause();
+    document.body.classList.remove("playing");
+    say(msg || "وقفت — دوس تشغيل", "");
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "paused"; } catch (e) {} }
+  }
+
+  btn.addEventListener("click", function () {
+    if (!v.paused) stop(); else play();
+  });
+
+  v.addEventListener("playing", function () {
+    document.body.classList.add("playing");
+    say("شغّالة دلوقتي", "live");
+    retries = 0;
+    if (seekOnPlay) {
+      seekOnPlay = false;
+      if (hls && hls.liveSyncPosition && Math.abs(v.currentTime - hls.liveSyncPosition) > 20) {
+        try { v.currentTime = hls.liveSyncPosition; } catch (e) {}
+      }
+    }
+    if ("mediaSession" in navigator) { try { navigator.mediaSession.playbackState = "playing"; } catch (e) {} }
+  });
+  v.addEventListener("pause", function () {
+    document.body.classList.remove("playing");
+    want = false;
+    if (customMsg) {
+      say(customMsg, "");
+      customMsg = null;
+      return;
+    }
+    say("وقفت — دوس تشغيل", "");
+  });
+  v.addEventListener("waiting", function () {
+    if (want) say("بيحمّل…", "wait");
+  });
+
+  volEl.addEventListener("input", function () {
+    vol = Number(volEl.value) / 100;
+    v.volume = vol;
+    try { localStorage.setItem(VOL_KEY, String(vol)); } catch (e) {}
+  });
+
+  var sleepEnd = 0;
+  var sleepInt = null;
+
+  function renderSleep(left) {
+    if (left > 0) {
+      sleepBtn.textContent = "هيقف بعد " + ar(Math.ceil(left / 60)) + " دقيقة";
+    } else {
+      sleepBtn.textContent = "مؤقت النوم";
+    }
+  }
+  function tick() {
+    var left = Math.round((sleepEnd - Date.now()) / 1000);
+    if (left <= 0) {
+      clearInterval(sleepInt);
+      sleepInt = null;
+      sleepEnd = 0;
+      v.volume = vol;
+      renderSleep(0);
+      if (!v.paused) stop("قفلت لوحدها. تصبح على خير.");
+      return;
+    }
+    if (left <= 15) v.volume = vol * (left / 15);
+    renderSleep(left);
+  }
+  function setSleep(min) {
+    if (sleepInt) { clearInterval(sleepInt); sleepInt = null; }
+    sleepEnd = 0;
+    v.volume = vol;
+    if (min > 0) {
+      sleepEnd = Date.now() + min * 60000;
+      sleepInt = setInterval(tick, 1000);
+      tick();
+    }
+    renderSleep(min > 0 ? min * 60 : 0);
+  }
+
+  sleepBtn.addEventListener("click", function () {
+    sleepRow.hidden = !sleepRow.hidden;
+  });
+  sleepRow.addEventListener("click", function (e) {
+    var b = e.target;
+    if (!b || !b.getAttribute) return;
+    var m = b.getAttribute("data-min");
+    if (m === null) return;
+    setSleep(parseInt(m, 10));
+    sleepRow.hidden = true;
+  });
+
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.metadata = new window.MediaMetadata({
+        title: STATION,
+        artist: "بثّ مباشر · ٩٨.٢ FM",
+        album: "إذاعة القرآن الكريم",
+        artwork: [
+          { src: "./icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "./icon-512.png", sizes: "512x512", type: "image/png" }
+        ]
+      });
+      navigator.mediaSession.setActionHandler("play", function () { play(); });
+      navigator.mediaSession.setActionHandler("pause", function () { stop(); });
+      navigator.mediaSession.setActionHandler("stop", function () { stop(); });
+    } catch (e) {}
+  }
+
+  if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) {
+    var ih = document.getElementById("installhint");
+    if (ih) ih.style.display = "none";
+  }
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    });
+  }
+})();
+</script>
+</body>
+</html>

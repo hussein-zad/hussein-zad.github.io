@@ -683,3 +683,68 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
+
+/* ------------------------------------ زر تشغيل الأدعية المسجّلة (صوت مسجّل) */
+(function () {
+  if (window.__ISL_TTSBTN) return;
+  window.__ISL_TTSBTN = 1;
+  function norm(s) {
+    return String(s || "")
+      .replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g, "")
+      .replace(/[إأآٱ]/g, "ا")
+      .replace(/[^\w\u0600-\u06FF]+/g, " ")
+      .replace(/\s+/g, " ").trim();
+  }
+  function findTts(text) {
+    var L = window.ISL_TTS;
+    if (!L || !L.length) return null;
+    var n = norm(text);
+    for (var i = 0; i < L.length; i++) {
+      if (L[i] && L[i].t && L[i].t.length > 15 && n.indexOf(L[i].t) >= 0) return L[i];
+    }
+    return null;
+  }
+  function cardText(card) {
+    var c = card.cloneNode(true);
+    var kill = c.querySelectorAll("button, .isl-acts, .a2foot, .cp-btn");
+    for (var i = 0; i < kill.length; i++) if (kill[i].parentNode) kill[i].parentNode.removeChild(kill[i]);
+    return (c.innerText || c.textContent || "");
+  }
+  function addPlay(card) {
+    if (card.getAttribute("data-tts")) return;
+    var e = findTts(cardText(card));
+    if (!e) return;
+    card.setAttribute("data-tts", "1");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "cp-btn tts-btn"; b.textContent = "\u25B6";
+    b.setAttribute("aria-label", "تشغيل الصوت");
+    b.addEventListener("click", function (ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      try {
+        if (window.ISL && ISL.audio && ISL.audio.toggle) ISL.audio.toggle(e.f, "دعاء");
+        else { var a = new Audio(e.f); a.play(); }
+      } catch (err) {}
+    });
+    var acts = card.querySelector(".isl-acts, .a2foot");
+    if (acts) acts.insertBefore(b, acts.firstChild);
+    else card.insertBefore(b, card.firstChild);
+  }
+  function scan(root) {
+    if (!root || root.nodeType !== 1) return;
+    var sel = ".isl-card:not(.isl-nsh), .acard2, .it, .dhikr";
+    if (root.matches && root.matches(sel)) addPlay(root);
+    if (root.querySelectorAll) {
+      var xs = root.querySelectorAll(sel);
+      for (var i = 0; i < xs.length; i++) addPlay(xs[i]);
+    }
+  }
+  function boot() {
+    scan(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++)
+        for (var j = 0; j < ms[i].addedNodes.length; j++) scan(ms[i].addedNodes[j]);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();

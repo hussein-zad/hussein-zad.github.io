@@ -43,6 +43,18 @@
     has: function (id) { return !!(REF[id] || AUDIO[id]); }
   };
 
+  /* صوت الأذكار الجديد: ملف لكل ذكر — adhkar-subh-01 … adhkar-masa-17 */
+  function newAdhkarUrl(tab, idx) {
+    var R = window.ADHKAR_AUDIO_READY || {};
+    var pre = tab === "morning" ? "subh" : (tab === "evening" ? "masa" : null);
+    if (!pre) return "";
+    var max = R[pre] || 0;
+    var n = idx + 1;
+    if (n > max) return "";
+    return "audio/adhkar/adhkar-" + pre + "-" + (n < 10 ? "0" + n : "" + n) + ".mp3";
+  }
+  window.ZAD_ADHKAR_NEW = newAdhkarUrl;
+
   /* ---------- صفحات جديدة ---------- */
   var MOUNT = '<div class="isl-wrap" id="isl-mount" style="padding:0 0 24px"></div>';
 
@@ -85,7 +97,7 @@
 
   /* كارت «تطبيقات تانية» في آخر الصفحة الرئيسية */
   var OTHER_APPS = [
-    ["حمّل زَاد — أحدث نسخة (APK)", "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/zad-2.21/zad.apk"],
+    ["حمّل زَاد — أحدث نسخة (APK)", "https://github.com/hussein-zad/hussein-zad.github.io/releases/download/zad-2.22/zad.apk"],
     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"],
     ["أذكاري حياتي نجاتي", "https://hussein-zad.github.io/adhkar/"],
     ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],
@@ -137,17 +149,31 @@
   Object.assign(Z.actions, {
     playDhikr: function (el) {
       var id = el.getAttribute("data-id");
-      var u = urlFor(id);
+      var tab = el.getAttribute("data-tab") || "";
+      var idx = parseInt(el.getAttribute("data-idx"), 10);
+      var u = (!isNaN(idx) ? newAdhkarUrl(tab, idx) : "") || urlFor(id);
       if (!u) { Z.toast("الصوت مش متاح للذكر ده"); return; }
       var title = el.getAttribute("data-title") || "ذكر";
       ISL.audio.toggle(u, title);
+    },
+    dlTab: function (el) {
+      var tab = el.getAttribute("data-tab");
+      var pre = tab === "morning" ? "subh" : (tab === "evening" ? "masa" : null);
+      if (!pre) { Z.toast("مفيش ملف صوت للقسم ده"); return; }
+      var R = window.ADHKAR_AUDIO_READY || {};
+      if (!(R[pre] || 0)) { Z.toast("الصوت لسه مش متاح"); return; }
+      if (/appassets\.local/.test(location.host) || window.ZadNative) {
+        Z.toast("الصوت محفوظ جوّه التطبيق — شغّال من غير نت");
+        return;
+      }
+      window.open("audio/adhkar/" + pre + ".zip", "_blank");
     },
     playTab: function (el) {
       var tab = el.getAttribute("data-tab");
       var items = (window.ZAD_CONTENT && ZAD_CONTENT.adhkar && ZAD_CONTENT.adhkar[tab]) || [];
       var list = [];
       items.forEach(function (it, i) {
-        var u = urlFor(it.id);
+        var u = newAdhkarUrl(tab, i) || urlFor(it.id);
         if (u) list.push({ url: u, title: "ذكر " + (i + 1) });
       });
       if (!list.length) { Z.toast("مفيش أصوات في القسم ده"); return; }

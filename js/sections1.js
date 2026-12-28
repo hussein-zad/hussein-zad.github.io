@@ -184,10 +184,15 @@
     return items.every(function (it) { return (c[it.id] || 0) >= it.count; });
   }
 
-  Z.routes.adhkar = function () {
+  Z.routes.adhkar = function (arg) {
+    if (arg === "subh") adhTab = "morning";
+    else if (arg === "masa") adhTab = "evening";
     var html = Z.sectionTitle("الأذكار والدعاء");
     /* أبواب الأذكار الموسّعة */
     html += '<div class="card" style="padding:12px 14px">' +
+      '<a class="item" href="#/adhkar/subh" style="display:flex"><div class="body"><b>☀ أذكار الصباح</b><p>فولدر لوحده بترتيب السنة — تشغيل ذكر ذكر أو الكل، وتحميل الصوت</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '<a class="item" href="#/adhkar/masa" style="display:flex"><div class="body"><b>☾ أذكار المساء</b><p>فولدر لوحده بترتيب السنة — تشغيل ذكر ذكر أو الكل، وتحميل الصوت</p></div><div style="color:var(--ink-3)">‹</div></a>' +
+      '</div><div class="card" style="padding:12px 14px">' +
       '<a class="item" href="#/mahmoum" style="display:flex"><div class="body"><b>للمهموم والحزين</b><p>الهم، الرزق، الأولاد، السعي، فقد طفل — بآيات وقصص الأنبياء</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/ruqya" style="display:flex"><div class="body"><b>الرقية والأدعية</b><p>الرقية الشرعية، أدعية الذرية، الدنيا والآخرة، والرزق — بمصادرها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/dhikr" style="display:flex"><div class="body"><b>الاستغفار والحمد</b><p>صيغ الاستغفار والحمد والتسبيح والصلاة على النبي ﷺ بمصادرها</p></div><div style="color:var(--ink-3)">‹</div></a>' +
@@ -214,7 +219,9 @@
       '<span class="sub" id="adhProgress">' + num(items.filter(function (it) { return (c[it.id] || 0) >= it.count; }).length) + ' / ' + num(items.length) + '</span></div>' +
       '<button class="btn ' + (doneAll ? "soft" : "ghost") + ' block sm" style="margin-top:10px" data-act="markAdhkar" data-tab="' + adhTab + '">' +
       (doneAll ? "أتممت هذا القسم اليوم" : "تسجيل إتمام هذا القسم") + '</button>' +
-      '<button class="btn ghost block sm" style="margin-top:8px" data-act="playTab" data-tab="' + adhTab + '">▶ اسمع القسم كله ورا بعض</button></div>';
+      '<button class="btn ghost block sm" style="margin-top:8px" data-act="playTab" data-tab="' + adhTab + '">▶ اسمع القسم كله ورا بعض</button>' +
+      ((adhTab === "morning" || adhTab === "evening") ? '<button class="btn ghost block sm" style="margin-top:8px" data-act="dlTab" data-tab="' + adhTab + '">⤓ تحميل صوت ' + (adhTab === "morning" ? "الصباح" : "المساء") + '</button>' : '') +
+      '</div>';
 
     items.forEach(function (it, idx) {
       var cnt = c[it.id] || 0;
@@ -229,7 +236,7 @@
         '<div class="foot">' +
         (adhTab === "duas" ? '<button class="count-btn ' + (cnt ? "done" : "") + '" data-act="incDhikr" data-id="' + it.id + '" data-max="' + it.count + '">' + (cnt ? "تم الدعاء" : "دعوتُ بها") + '</button>'
           : '<button class="count-btn ' + (done ? "done" : "") + '" data-act="incDhikr" data-id="' + it.id + '" data-max="' + it.count + '">' + (done ? "تم" : num(cnt) + " / " + num(it.count)) + '</button>') +
-        (window.ZAD_ADHKAR_AUDIO && ZAD_ADHKAR_AUDIO.has(it.id) ? '<button class="count-btn" data-act="playDhikr" data-id="' + it.id + '" data-title="' + esc(src || "ذكر") + '">▶</button>' : '') +
+        ((window.ZAD_ADHKAR_NEW && ZAD_ADHKAR_NEW(adhTab, idx)) || (window.ZAD_ADHKAR_AUDIO && ZAD_ADHKAR_AUDIO.has(it.id)) ? '<button class="count-btn" data-act="playDhikr" data-id="' + it.id + '" data-tab="' + adhTab + '" data-idx="' + idx + '" data-title="' + esc(src || "ذكر") + '">▶</button>' : '') +
         (cnt > 0 && !done ? '<span class="sub">اضغط للتسبيح</span>' : '') +
         '</div></div>';
     });

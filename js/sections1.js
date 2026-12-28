@@ -145,6 +145,25 @@
 
   /* ================= الأذكار ================= */
   var adhTab = "morning";
+  /* وقت الأذكار: الصباح من الفجر للمغرب، والمساء من المغرب للفجر */
+  function adhkarWindowTab() {
+    try {
+      var T = (window.ISL_ADHAN && window.ISL_ADHAN.todayTimes) ? window.ISL_ADHAN.todayTimes() : null;
+      if (!T || !T.length) return null;
+      var f = -1, mg = -1;
+      T.forEach(function (t, i) {
+        if (!t || !t.n) return;
+        if (f < 0 && t.n.indexOf("فجر") >= 0) f = i;
+        if (mg < 0 && t.n.indexOf("مغرب") >= 0) mg = i;
+      });
+      if (f < 0) f = 0;
+      if (mg < 0) mg = 4;
+      if (!T[f] || !T[mg]) return null;
+      var d = new Date(), now = d.getHours() * 60 + d.getMinutes();
+      return (now >= T[f].min && now < T[mg].min) ? "morning" : "evening";
+    } catch (e) { return null; }
+  }
+
   var TAB_NAMES = { morning: "أذكار الصباح", evening: "أذكار المساء", sleep: "أذكار النوم", prayer: "بعد الصلاة", duas: "أدعية مأثورة" };
 
   function counts() {
@@ -176,9 +195,16 @@
       '<a class="item" href="#/surahs" style="display:flex"><div class="body"><b>السور كاملة</b><p>الإخلاص ٣ مرات، والفلق، والناس — مكتوبة كاملة</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '<a class="item" href="#/anasheed" style="display:flex"><div class="body"><b>تواشيح وإنشاد</b><p>النقشبندي وطوبار</p></div><div style="color:var(--ink-3)">‹</div></a>' +
       '</div>';
+    var nowTab = adhkarWindowTab();
+    if (nowTab) {
+      html += '<div class="sub" style="margin:2px 0 8px">' + (nowTab === "morning"
+        ? "دلوقتي وقت أذكار الصباح (من الفجر للمغرب)"
+        : "دلوقتي وقت أذكار المساء (من المغرب للفجر)") + '</div>';
+    }
     html += '<div class="chips">';
     Object.keys(TAB_NAMES).forEach(function (k) {
-      html += '<button class="chip ' + (adhTab === k ? "on" : "") + '" data-act="adhTab" data-tab="' + k + '">' + esc(TAB_NAMES[k]) + '</button>';
+      var lbl = esc(TAB_NAMES[k]) + (nowTab === k ? ' · دلوقتي' : '');
+      html += '<button class="chip ' + (adhTab === k ? "on" : "") + '" data-act="adhTab" data-tab="' + k + '">' + lbl + '</button>';
     });
     html += '</div>';
 

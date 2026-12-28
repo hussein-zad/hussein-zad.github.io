@@ -88,7 +88,8 @@
     ["أنيس المسلم", "https://hussein-zad.github.io/hussein-anis/"],
     ["أذكاري حياتي نجاتي", "https://hussein-zad.github.io/adhkar/"],
     ["صلاتي حياتي", "https://hussein-zad.github.io/hussein-salahi/"],
-    ["نَفَحات — دعاء عند فتح التليفون", "https://hussein-zad.github.io/dl/nafahat.apk"]
+    ["نَفَحات — دعاء عند فتح التليفون", "https://hussein-zad.github.io/dl/nafahat.apk"],
+    ["إذاعة القرآن الكريم", "https://hussein-quran.surge.sh/"]
   ];
   function addAppsCard() {
     try {

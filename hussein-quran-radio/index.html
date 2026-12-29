@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B2A22">
+<title>إذاعة القرآن الكريم من القاهرة</title>
+<style>
+@font-face{font-family:'AmiriQ';src:url('fonts/AmiriQuran.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'CairoX';src:url('fonts/Cairo.ttf') format('truetype');font-display:swap;font-weight:200 1000}
+:root{--bg:#0B2A22;--bg2:#06180F;--gold:#C9A227;--gold2:#E6CB74;--cream:#F7F2E4;--muted:#9FB5AB;--line:rgba(201,162,39,.30)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{background:radial-gradient(900px 500px at 50% -10%,rgba(201,162,39,.16),transparent 60%),radial-gradient(700px 500px at 50% 110%,rgba(201,162,39,.10),transparent 60%),var(--bg);
+  color:var(--cream);font-family:'CairoX',system-ui,'Noto Naskh Arabic',sans-serif;
+  display:flex;flex-direction:column;align-items:center;padding:calc(26px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));min-height:100%}
+.pattern{position:fixed;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'><g fill='none' stroke='%23C9A227' stroke-width='1.2'><path d='M60 6 L74 24 L96 24 L96 46 L114 60 L96 74 L96 96 L74 96 L60 114 L46 96 L24 96 L24 74 L6 60 L24 46 L24 24 L46 24 Z'/><circle cx='60' cy='60' r='20'/><circle cx='60' cy='60' r='8'/></g></svg>")}
+.badge{position:relative;font-size:12px;letter-spacing:1.5px;color:var(--gold);border:1px solid var(--line);
+  padding:6px 14px;border-radius:999px;background:rgba(201,162,39,.08)}
+h1{position:relative;text-align:center;font-family:'AmiriQ',serif;font-weight:400;font-size:30px;line-height:1.7;margin:16px 0 2px;color:var(--cream)}
+h1 span{display:block;font-size:20px;color:var(--gold2);margin-top:2px}
+.stage{position:relative;display:grid;place-items:center;margin:18px 0 6px;width:270px;height:270px}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(201,162,39,.35);opacity:0}
+.stage.on .ring{animation:pulse 2.6s ease-out infinite}
+.stage.on .ring:nth-child(2){animation-delay:.9s}
+.stage.on .ring:nth-child(3){animation-delay:1.8s}
+@keyframes pulse{0%{width:150px;height:150px;opacity:.55}100%{width:270px;height:270px;opacity:0}}
+.big{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid var(--line);cursor:pointer;
+  background:radial-gradient(circle at 50% 32%,rgba(201,162,39,.30),rgba(255,255,255,.04) 62%);
+  box-shadow:0 18px 44px rgba(0,0,0,.42),inset 0 0 50px rgba(201,162,39,.14);
+  display:grid;place-items:center;color:var(--gold2);transition:transform .12s}
+.big:active{transform:scale(.97)}
+.big svg{width:62px;height:62px}
+.status{position:relative;font-size:15px;color:var(--muted);margin:10px 0 4px;min-height:24px;text-align:center}
+.status.live{color:var(--gold2)}
+.status.err{color:#E9A2A2}
+.sleep{position:relative;margin-top:22px;width:100%;max-width:420px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px 16px 16px}
+.sleep .lbl{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:inherit;font-size:13px;padding:8px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:rgba(201,162,39,.07);color:var(--gold2)}
+.chip.on{background:var(--gold);color:#20180a;border-color:transparent;font-weight:700}
+.cd{font-size:12.5px;color:var(--gold2);margin-top:10px;min-height:18px}
+.foot{position:relative;margin-top:auto;padding-top:20px;text-align:center;font-size:11.5px;color:var(--muted);line-height:2}
+.foot b{color:var(--gold2);font-weight:600}
+.share{position:absolute;top:calc(16px + env(safe-area-inset-top));left:16px;width:36px;height:36px;border-radius:12px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);display:grid;place-items:center;color:var(--gold);cursor:pointer}
+.share svg{width:17px;height:17px}
+</style>
+</head>
+<body>
+<div class="pattern"></div>
+<div class="share" onclick="shareApp()" title="مشاركة">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>
+</div>
+
+<div class="badge">بثّ مباشر من ٩٨٫٢ FM</div>
+<h1>إذاعة القرآن الكريم<span>من القاهرة</span></h1>
+
+<div class="stage" id="stage">
+  <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  <button class="big" id="btn" onclick="toggle()" aria-label="تشغيل">
+    <svg id="btnIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  </button>
+</div>
+
+<div class="status" id="status">جاهز — دوس تشغيل</div>
+
+<div class="sleep">
+  <div class="lbl">مؤقت النوم</div>
+  <div class="chips" id="chips">
+    <button class="chip" data-min="15" onclick="setSleep(15)">١٥ دقيقة</button>
+    <button class="chip" data-min="30" onclick="setSleep(30)">٣٠ دقيقة</button>
+    <button class="chip" data-min="60" onclick="setSleep(60)">ساعة</button>
+    <button class="chip" data-min="120" onclick="setSleep(120)">ساعتين</button>
+    <button class="chip" data-min="0" onclick="setSleep(0)">إلغاء</button>
+  </div>
+  <div class="cd" id="cd"></div>
+</div>
+
+<div class="foot">
+  بثّ مباشر من القاهرة · يعمل مع الشاشة مقفولة<br>
+  <b>صدقة جارية</b> — إهداء من حسين أيمن محمد
+</div>
+
+<audio id="a" preload="none"></audio>
+
+<script>
+const SRC = "https://service.webvideocore.net/CL1olYogIrDWvwqiIKK7eCxOS4PStqG9DuEjAr2ZjZQtvS3d4y9r0cvRhvS17SGN/a_7a4vuubc6mo8.m3u8";
+const hasNative = (typeof Native !== 'undefined') && Native;
+const PLAY_SVG = '<path d="M8 5v14l11-7z"/>';
+const PAUSE_SVG = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+
+let st = {playing:false, buffering:false, reconnecting:false, sleep:0};
+let sleepChosen = 0;
+
+const btn = document.getElementById('btn');
+const btnIcon = document.getElementById('btnIcon');
+const statusEl = document.getElementById('status');
+const stage = document.getElementById('stage');
+const cd = document.getElementById('cd');
+
+function render() {
+  const playing = !!st.playing;
+  btnIcon.innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+  stage.classList.toggle('on', playing);
+  let t = 'جاهز — دوس تشغيل';
+  let cls = 'status';
+  if (st.reconnecting) { t = 'النت قطع… بنحاول نرجّع البثّ'; cls += ' err'; }
+  else if (st.buffering) { t = 'جاري التحميل…'; }
+  else if (playing) { t = 'شغّال دلوقتي · بثّ مباشر'; cls += ' live'; }
+  statusEl.textContent = t;
+  statusEl.className = cls;
+
+  const rem = st.sleep || 0;
+  if (rem > 0) {
+    const m = Math.floor(rem / 60), s = rem % 60;
+    cd.textContent = 'هيقف بعد ' + m + ':' + (s < 10 ? '0' : '') + s;
+  } else if (sleepChosen > 0) {
+    cd.textContent = '';
+  } else {
+    cd.textContent = '';
+  }
+  if (rem === 0 && sleepChosen > 0 && !st.sleep) sleepChosen = 0;
+  document.querySelectorAll('.chip').forEach(function (c) {
+    c.classList.toggle('on', rem > 0 && +c.dataset.min === sleepChosen);
+  });
+}
+
+function toggle() {
+  if (hasNative) { Native.toggle(); setTimeout(tick, 250); return; }
+  webToggle();
+}
+
+function setSleep(min) {
+  sleepChosen = min;
+  if (hasNative) { Native.sleep(min); setTimeout(tick, 200); return; }
+  webSetSleep(min);
+}
+
+function tick() {
+  if (hasNative) {
+    try { st = JSON.parse(Native.state()); } catch (e) {}
+  }
+  render();
+}
+setInterval(tick, 700);
+
+function shareApp() {
+  const text = 'إذاعة القرآن الكريم من القاهرة — بثّ مباشر يشتغل وانت بتعمل حاجة تانية. ' + location.href;
+  if (hasNative) Native.share(text);
+  else if (navigator.share) navigator.share({text: text}).catch(function () {});
+  else if (navigator.clipboard) { navigator.clipboard.writeText(text); }
+}
+
+/* ---------- نسخة المتصفح ---------- */
+const audio = document.getElementById('a');
+let hls = null, webSleep = null;
+
+function webToggle() {
+  if (!audio.paused) { audio.pause(); return; }
+  if (hls || window.Hls) { audio.play().catch(function () {}); return; }
+  const s = document.createElement('script');
+  s.src = 'hls.js';
+  s.onload = function () {
+    if (window.Hls && window.Hls.isSupported()) {
+      hls = new window.Hls({liveSyncDurationCount: 3});
+      hls.loadSource(SRC);
+      hls.attachMedia(audio);
+      hls.on(window.Hls.Events.MANIFEST_PARSED, function () { audio.play().catch(function () {}); });
+      hls.on(window.Hls.Events.ERROR, function (ev, data) {
+        if (data && data.fatal) {
+          st.reconnecting = true; render();
+          setTimeout(function () {
+            try { hls.stopLoad(); hls.startLoad(); } catch (e) {}
+          }, 2000);
+        }
+      });
+    } else {
+      audio.src = SRC;
+      audio.play().catch(function () {});
+    }
+  };
+  document.head.appendChild(s);
+}
+
+function webSetSleep(min) {
+  if (webSleep) { clearTimeout(webSleep); webSleep = null; }
+  if (min > 0) {
+    webSleep = setTimeout(function () { audio.pause(); webSleep = null; sleepChosen = 0; st.sleep = 0; render(); }, min * 60000);
+    st.sleep = min * 60;
+  } else {
+    st.sleep = 0;
+  }
+  render();
+}
+
+audio.addEventListener('play', function () { st.playing = true; st.buffering = false; render(); });
+audio.addEventListener('pause', function () { st.playing = false; render(); });
+audio.addEventListener('playing', function () { st.playing = true; st.buffering = false; st.reconnecting = false; render(); });
+audio.addEventListener('waiting', function () { st.buffering = true; render(); });
+audio.addEventListener('error', function () {
+  st.playing = false;
+  if (!audio.paused) st.reconnecting = true;
+  render();
+});
+
+if (hasNative) {
+  try { if (Native.askNotif) Native.askNotif(); } catch (e) {}
+}
+render();
+</script>
+</body>
+</html>

@@ -374,19 +374,23 @@ nav.tabs button.on svg{stroke-width:2}
       </div>
       <div class="srow" onclick="openSurah(24)">
         <div class="num">٢٤</div>
-        <div class="nm">النور<div class="sub">٦٤ آية · مدنية</div></div>
+        <div class="nm">النور<div class="sub">٦٤ آية · مدنية · تلاوة صوتية</div></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
       </div>
       <div class="srow" onclick="openSurah(23)">
         <div class="num">٢٣</div>
-        <div class="nm">المؤمنون<div class="sub">١١٨ آية · مكية</div></div>
+        <div class="nm">المؤمنون<div class="sub">١١٨ آية · مكية · تلاوة صوتية</div></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
       </div>
       <div class="srow" onclick="openSurah(50)">
         <div class="num">٥٠</div>
-        <div class="nm">ق<div class="sub">٤٥ آية · مكية</div></div>
+        <div class="nm">ق<div class="sub">٤٥ آية · مكية · تلاوة صوتية</div></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
       </div>
       <div class="srow" onclick="openSurah(67)">
         <div class="num">٦٧</div>
-        <div class="nm">الملك<div class="sub">٣٠ آية · مكية</div></div>
+        <div class="nm">الملك<div class="sub">٣٠ آية · مكية · تلاوة صوتية</div></div>
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
       </div>
       <div class="srow" onclick="openSurah(75)">
         <div class="num">٧٥</div>
@@ -584,7 +588,7 @@ const Q = (window.QP1 || []).concat(window.QP2 || [], window.QP3 || [], window.Q
 const META = window.META || {};
 const H = META.hadith || [], A = META.azkar || [], CFG = META.config || {short: 'الحاجة أم مصطفى'};
 const SU = {}; Q.forEach(s => SU[s.n] = s);
-const AUDIO = {36:'audio/yasin.mp3', 75:'audio/qiyamah.mp3'};
+const AUDIO = {36:'audio/yasin.mp3', 24:'audio/nur.mp3', 23:'audio/muminun.mp3', 50:'audio/qaf.mp3', 67:'audio/tabarak.mp3', 75:'audio/qiyamah.mp3'};
 const NAME = CFG.short;
 const ADHKAR = (window.ADHKAR90 || []);
 const DUAS = (window.DUAS || []);

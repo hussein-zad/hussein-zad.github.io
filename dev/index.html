@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسين أيمن — تطبيقات ومواقع</title>
+<meta name="description" content="حسين أيمن محمد، مطوّر ومصمم برامج ومواقع. تطبيقات موبايل عربية ومواقع بلينك ثابت، من الفكرة للتنفيذ.">
+<meta name="theme-color" content="#0d6b52">
+<meta property="og:title" content="حسين أيمن — تطبيقات ومواقع">
+<meta property="og:description" content="بابني تطبيقات موبايل ومواقع عربية، من الفكرة لحد ما تبقى في إيدك.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fbf8f3;
+    --card:#ffffff;
+    --ink:#1c2422;
+    --muted:#5f6b66;
+    --line:#e6e0d6;
+    --accent:#0d6b52;
+    --accent-soft:#e9f2ee;
+    --warm:#a9552a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.85;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+  /* ---------- افتتاحية ---------- */
+  header{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, #f1ece1 0%, rgba(241,236,225,0) 60%),
+      var(--paper);
+  }
+  .eyebrow{
+    margin:0 0 6px;
+    font-size:15px;
+    letter-spacing:.5px;
+    color:var(--muted);
+  }
+  h1{
+    margin:0;
+    font-size:38px;
+    line-height:1.25;
+    font-weight:700;
+  }
+  h1 span{color:var(--accent)}
+  .tag{
+    margin:16px 0 0;
+    font-size:19px;
+    color:#2f3a36;
+  }
+  .cta{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{
+    display:inline-block;
+    padding:12px 22px;
+    border-radius:10px;
+    background:var(--accent);
+    color:#fff;
+    font-weight:600;
+    font-size:16px;
+    border:1px solid var(--accent);
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--accent);
+  }
+  .count{
+    margin:22px 0 0;
+    font-size:15px;
+    color:var(--muted);
+  }
+
+  /* ---------- أقسام ---------- */
+  section{padding:44px 0;border-bottom:1px solid var(--line)}
+  h2{
+    margin:0 0 18px;
+    font-size:24px;
+    font-weight:700;
+  }
+  h2::after{
+    content:"";
+    display:block;
+    width:44px;
+    height:3px;
+    margin-top:10px;
+    border-radius:2px;
+    background:var(--accent-soft);
+  }
+  p{margin:0 0 14px}
+  .lead p:last-child{margin-bottom:0}
+
+  /* ---------- كروت الشغل ---------- */
+  .cards{display:grid;gap:14px;margin-top:8px}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 16px;
+  }
+  .card h3{
+    margin:0 0 4px;
+    font-size:19px;
+    font-weight:700;
+  }
+  .card p{
+    margin:0 0 12px;
+    font-size:16px;
+    color:var(--muted);
+    line-height:1.75;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .chips a,.chips span{
+    display:inline-block;
+    padding:5px 12px;
+    font-size:14.5px;
+    border-radius:999px;
+    background:var(--accent-soft);
+    color:#0b5744;
+    border:1px solid #d7e7e0;
+  }
+  .chips span{
+    background:#f4efe6;
+    color:#7a6a55;
+    border-color:#e9e1d3;
+  }
+
+  /* ---------- المميزات ---------- */
+  .why{display:grid;gap:16px;margin-top:6px}
+  .why div{
+    border-right:3px solid var(--accent);
+    padding:2px 16px 2px 0;
+  }
+  .why h3{margin:0 0 2px;font-size:18px}
+  .why p{margin:0;font-size:16px;color:var(--muted);line-height:1.75}
+
+  /* ---------- تواصل ---------- */
+  .contact{background:#f4efe5;border-bottom:none}
+  .contact .box{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 22px;
+  }
+  .contact h2{margin-bottom:10px}
+  .contact h2::after{display:none}
+  .num{
+    display:inline-block;
+    direction:ltr;
+    font-weight:600;
+    letter-spacing:.5px;
+  }
+  .contact .cta{margin-top:18px}
+  .links{
+    margin:16px 0 0;
+    font-size:15.5px;
+    color:var(--muted);
+  }
+
+  footer{
+    padding:30px 0 46px;
+    font-size:14.5px;
+    color:var(--muted);
+    text-align:center;
+  }
+  footer a{color:var(--muted);text-decoration:underline}
+
+  @media (min-width:640px){
+    header{padding:76px 0 52px}
+    h1{font-size:46px}
+    .tag{font-size:20px}
+    .cards{grid-template-columns:1fr 1fr}
+    .why{grid-template-columns:1fr 1fr;gap:22px 26px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">حسين أيمن محمد</p>
+    <h1>تطبيقات <span>ومواقع</span></h1>
+    <p class="tag">بابني تطبيقات موبايل ومواقع عربية، من الفكرة الأولانية لحد ما تبقى في إيدك شغّالة.</p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/201159820489">كلّمني على واتساب</a>
+      <a class="btn ghost" href="https://www.youtube.com/@husseinaymanmohamed9601">قناتي على يوتيوب</a>
+    </div>
+    <p class="count">أكتر من ٣٠ تطبيق وموقع عملتهم بنفسي.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap lead">
+    <h2>مين أنا</h2>
+    <p>أنا حسين أيمن محمد، مطوّر ومصمم برامج ومواقع. بابني الشغل بنفسي من أوله لآخره: الفكرة، الشكل، البرمجة، والمحتوى. عشان كده الحاجة بتطلع زي ما اتخيلتها بالظبط، مش قالب جاهز.</p>
+    <p>أغلب اللي عملته تطبيقات عربية الناس بتستخدمها كل يوم: قرآن وأذكار، مذكرات ومحاضرات، مكتبات كتب، وبرامج متابعة. كل تطبيق ليه لينك ثابت يفتح لأي حد، ومعاه ملف APK يتركب على الموبايل.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>بشتغل في إيه</h2>
+    <div class="cards">
+
+      <div class="card">
+        <h3>تطبيقات دينية</h3>
+        <p>قرآن كريم كامل، أذكار وسبحة بعدّاد، أدعية، مواقيت صلاة وأذان، وتطبيقات صدقة جارية على روح المتوفين.</p>
+        <ul class="chips">
+          <li><a href="https://hussein-zad.github.io/">زَاد</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-anis/">أنيس</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-salahi/">صلاتي حياتي</a></li>
+          <li><a href="https://hussein-zad.github.io/nafahat/">نَفَحات</a></li>
+          <li><a href="https://hussein-zad.github.io/adhkar/">أذكاري حياتي نجاتي</a></li>
+          <li><a href="https://hussein-zad.github.io/baqara/">سورة البقرة</a></li>
+          <li><a href="https://hussein-zad.github.io/quran/">إذاعة القرآن</a></li>
+          <li><a href="https://hussein-zad.github.io/sadaqa-om-mostafa/">صدقة جارية</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>تطبيقات تعليمية</h3>
+        <p>محاضرات صوتية مقسّمة فصول، مذكرات ومراجعات، بنوك أسئلة، وتطبيق لتعلّم الإنجليزي من المستوى المبتدئ لحد المتقدم.</p>
+        <ul class="chips">
+          <li><a href="https://hussein-zad.github.io/hussein-mohadarat/">محاضراتي</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-english/">مدرّس الإنجليزي</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>مكتبات كتب</h3>
+        <p>كتب مقسّمة أقسام، لكل كتاب ملخص وصوت وملف PDF، وتشتغل بدون نت بعد ما تتحمّل مرة واحدة.</p>
+        <ul class="chips">
+          <li><a href="https://hussein-zad.github.io/alkalima/v2/">مكتبة الكلمة</a></li>
+          <li><a href="https://hussein-zad.github.io/hur/">مكتبة حور</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-kotobi/">كتبي صوتية</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-library/">مكتبة حسين أيمن</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-books/">كتب حسين</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>تطبيقات صحية ونفسية</h3>
+        <p>متابعة المزاج والنوم، برنامج علاجي يومي لستة وخمسين يوم، تنظيم الوقت والتركيز، ومتابعة دورية للنساء.</p>
+        <ul class="chips">
+          <li><a href="https://hussein-zad.github.io/hussein-etzan/">اتزان</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-rakkez/">رَكِّز</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-panic/">علاج نوبة الهلع</a></li>
+          <li><a href="https://hussein-zad.github.io/rifq/">رِفق</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>تطبيقات إدارية ومالية</h3>
+        <p>برامج كاشير للمحلات، متابعة مصاريف شخصية، ميزانية البيت، ومنبهات بتنبّه على مواعيد الأدوية والمشاوير والشغل بصوت مصري.</p>
+        <ul class="chips">
+          <li><a href="https://hussein-zad.github.io/hussein-monabbehi/">منبهي الذكي</a></li>
+          <li><a href="https://hussein-zad.github.io/hussein-natq-alsaa/">نطق الساعة</a></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>مواقع</h3>
+        <p>صفحات تعريفية وصفحات حجز وصفحات كتب، سريعة وخفيفة وتفتح على الموبايل من أول لحظة.</p>
+        <ul class="chips">
+          <li><a href="https://markazalkalima.surge.sh">صفحة المركز والحجز</a></li>
+          <li><a href="https://markazalkalima.surge.sh/books/">صفحة الكتب</a></li>
+          <li><a href="https://hussein-zad.github.io/library/">صفحة التطبيقات</a></li>
+          <li><a href="https://hussein-quran.surge.sh">موقع إذاعة القرآن</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>اللي بيميّز شغلي</h2>
+    <div class="why">
+      <div>
+        <h3>شغل بدون نت</h3>
+        <p>المحتوى كله جوّه التطبيق. مفيش تحميل من الإنترنت ولا طلبات شبكة، بيفتح ويشتغل على طول.</p>
+      </div>
+      <div>
+        <h3>تصميم عربي مريح</h3>
+        <p>خطوط وألوان واتجاه صح من اليمين للشمال، ومقاسات مريحة للعين على الموبايل.</p>
+      </div>
+      <div>
+        <h3>مفيش إعلانات</h3>
+        <p>التطبيق بتاع صاحبه. مفيش إعلانات ولا حاجات بتقاطع المستخدم وهو بيقرأ أو بيعدّ.</p>
+      </div>
+      <div>
+        <h3>لينك ثابت</h3>
+        <p>لينك واحد ما بيتغيرش تبعته لأي حد، ومعاه ملف APK يتركب على الموبايل زي أي تطبيق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="wrap">
+    <div class="box">
+      <h2>عندك فكرة تطبيق؟</h2>
+      <p>ابعتلي الفكرة على واتساب، حتى لو لسه مش واضحة. بنقعد نفهم المطلوب ونرتّبه، وبعدها أبنيه وأسلّمهولك بلينك شغّال وملف يتركب.</p>
+      <p>الرقم: <a class="num" href="https://wa.me/201159820489">+20 115 982 0489</a></p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/201159820489">كلّمني على واتساب</a>
+      </div>
+      <p class="links">وتقدر تشوف شغلي على قناتي في يوتيوب: <a href="https://www.youtube.com/@husseinaymanmohamed9601">@husseinaymanmohamed9601</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    حسين أيمن محمد · مطوّر ومصمم برامج ومواقع<br>
+    كل التطبيقات في مكان واحد: <a href="https://hussein-zad.github.io/library/">hussein-zad.github.io/library</a>
+  </div>
+</footer>
+
+</body>
+</html>
